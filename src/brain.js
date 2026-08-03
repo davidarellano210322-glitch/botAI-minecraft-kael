@@ -29,6 +29,7 @@ const CATALOGO_ACCIONES = `CATÁLOGO DE ACCIONES DISPONIBLES (usa SOLO estos IDs
 - DAR_ITEMS: ir al jugador y soltarle objetos. objetivo = "todos", "comida", "madera", "minerales", "herramientas" o un objeto concreto.
 - GUARDAR_UBICACION: guardar la posición actual en memoria. objetivo = nombre del lugar ("casa", "base", "mina"...).
 - IR_A_UBICACION: ir a un lugar guardado. objetivo = nombre del lugar.
+- IR_A_AGUA: ir a la masa de agua, mar, playa o río más cercano.
 - EXPLORAR: explorar los alrededores.
 - MOVERSE_A: moverse a coordenadas. objetivo = "x,y,z".
 - DORMIR: dormir en una cama si es de noche.
