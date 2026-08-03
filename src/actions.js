@@ -5,7 +5,7 @@ const { Vec3 } = require('vec3');
 const mcDataCache = require('minecraft-data');
 const memoria = require('./memory');
 const logger = require('./logger');
-const { esperar, resumenInventario, tierItem } = require('./utils');
+const { esperar, resumenInventario, esDeNoche, tierItem } = require('./utils');
 const { obtenerEstadoMundo } = require('./perception');
 
 let G = null; // estado compartido inyectado por index.js
