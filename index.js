@@ -276,7 +276,7 @@ let ultimaConstruccion = 0; // cooldown para no reconstruir el refugio a cada ci
 let ultimoFabricar = null; // último objeto pedido, para que "créala/hazla" fabrique lo correcto
 
 async function practicarAprendizaje() {
-  if (G.currentGoal || G.detenido || bot.isSleeping) return;
+  if (G.tareaEnEjecucion || G.currentGoal || G.detenido || bot.isSleeping) return;
   if (procesando || colaMensajes.length > 0) return;
 
   if (esDeNoche(bot)) return;
@@ -318,7 +318,7 @@ function ticksParaAnochecer() {
 }
 
 async function evaluarNecesidades() {
-  if (G.currentGoal || G.detenido || bot.isSleeping) return;
+  if (G.tareaEnEjecucion || G.currentGoal || G.detenido || bot.isSleeping) return;
   if (procesando || colaMensajes.length > 0) return;
 
   try {
@@ -445,41 +445,45 @@ async function comportamientoProactivo() {
 async function ejecutarSecuencia(username, pasos, origen = 'SECUENCIA') {
   acciones.detener(); // cancela cualquier tarea anterior (bucle de acción previo)
   G.detenido = false;
+  G.tareaEnEjecucion = true;
   const miToken = ++tokenSecuencia; // esta invocación es ahora la dueña
   logger.debug('SECUENCIA', `[${origen}] Iniciando secuencia de ${(pasos || []).length} paso(s): ${JSON.stringify((pasos || []).map((p) => p.tipo + (p.objetivo ? ':' + p.objetivo : '') + (p.cantidad ? 'x' + p.cantidad : '')))}`);
 
-  for (const paso of (pasos || []).slice(0, 8)) {
-    if (G.detenido || miToken !== tokenSecuencia) { logger.debug('SECUENCIA', `[${origen}] Secuencia interrumpida (detenido=${G.detenido}).`); break; }
-    const tipoNormalizado = normalizarTipoAccion(paso.tipo);
-    const ejecutor = tipoNormalizado ? acciones.MAPA_ACCIONES[tipoNormalizado] : null;
-    if (ejecutor) {
-      G.currentGoal = tipoNormalizado;
-      G.currentStatusText = tipoNormalizado;
-      const inicio = Date.now();
-      logger.info('ACCION', `▶ [${origen}] ${tipoNormalizado} | Objetivo: ${paso.objetivo || '—'} | Cantidad: ${paso.cantidad || 1} (pedido como "${paso.tipo}")`);
-      const reporte = await ejecutor({ ...paso, tipo: tipoNormalizado }, username);
-      const duracion = ((Date.now() - inicio) / 1000).toFixed(1);
-      logger.info('ACCION', `   ${tipoNormalizado} → ${reporte || 'sin reporte'} (${duracion}s)`);
-      logger.logJSON('accion', { tipo: tipoNormalizado, objetivo: paso.objetivo || null, cantidad: paso.cantidad || 1, reporte: reporte ? String(reporte).slice(0, 200) : null, duracion_s: parseFloat(duracion) });
-      // APRENDIZAJE: registrar el resultado de cada acción (éxito/fracaso)
-      if (config.APRENDIZAJE !== false) aprendizaje.registrarResultado({ ...paso, tipo: tipoNormalizado }, reporte);
-      // Recordar la última acción ejecutada (para vincular feedback del jugador)
-      G.ultimaAccion = { tipo: tipoNormalizado, objetivo: paso.objetivo || null, cuando: Date.now() };
-      if (reporte && !G.detenido && miToken === tokenSecuencia) decir(reporte);
-    } else if (paso.tipo && paso.tipo !== 'NINGUNA') {
-      logger.info('ACCION', `❌ [${origen}] La IA pidió "${paso.tipo}" que NO existe en el catálogo. Se registra como lección.`);
-      // La IA pidió una acción que no existe: registrar como lección para mejorar
-      if (config.APRENDIZAJE !== false) {
-        aprendizaje.registrarResultado({ tipo: paso.tipo, objetivo: paso.objetivo }, `No sé ejecutar ${paso.tipo}`);
+  try {
+    for (const paso of (pasos || []).slice(0, 8)) {
+      if (G.detenido || miToken !== tokenSecuencia) { logger.debug('SECUENCIA', `[${origen}] Secuencia interrumpida (detenido=${G.detenido}).`); break; }
+      const tipoNormalizado = normalizarTipoAccion(paso.tipo);
+      const ejecutor = tipoNormalizado ? acciones.MAPA_ACCIONES[tipoNormalizado] : null;
+      if (ejecutor) {
+        G.currentGoal = tipoNormalizado;
+        G.currentStatusText = tipoNormalizado;
+        const inicio = Date.now();
+        logger.info('ACCION', `▶ [${origen}] ${tipoNormalizado} | Objetivo: ${paso.objetivo || '—'} | Cantidad: ${paso.cantidad || 1} (pedido como "${paso.tipo}")`);
+        const reporte = await ejecutor({ ...paso, tipo: tipoNormalizado }, username);
+        const duracion = ((Date.now() - inicio) / 1000).toFixed(1);
+        logger.info('ACCION', `   ${tipoNormalizado} → ${reporte || 'sin reporte'} (${duracion}s)`);
+        logger.logJSON('accion', { tipo: tipoNormalizado, objetivo: paso.objetivo || null, cantidad: paso.cantidad || 1, reporte: reporte ? String(reporte).slice(0, 200) : null, duracion_s: parseFloat(duracion) });
+        // APRENDIZAJE: registrar el resultado de cada acción (éxito/fracaso)
+        if (config.APRENDIZAJE !== false) aprendizaje.registrarResultado({ ...paso, tipo: tipoNormalizado }, reporte);
+        // Recordar la última acción ejecutada (para vincular feedback del jugador)
+        G.ultimaAccion = { tipo: tipoNormalizado, objetivo: paso.objetivo || null, cuando: Date.now() };
+        if (reporte && !G.detenido && miToken === tokenSecuencia) decir(reporte);
+      } else if (paso.tipo && paso.tipo !== 'NINGUNA') {
+        logger.info('ACCION', `❌ [${origen}] La IA pidió "${paso.tipo}" que NO existe en el catálogo. Se registra como lección.`);
+        if (config.APRENDIZAJE !== false) {
+          aprendizaje.registrarResultado({ tipo: paso.tipo, objetivo: paso.objetivo }, `No sé ejecutar ${paso.tipo}`);
+        }
+        decir(`Aún no sé ejecutar "${paso.tipo}", lo estoy aprendiendo.`);
       }
-      decir(`Aún no sé ejecutar "${paso.tipo}", lo estoy aprendiendo.`);
     }
-  }
-
-  // Solo liberar el estado si seguimos siendo la secuencia activa
-  if (miToken === tokenSecuencia && !GOALS_PERSISTENTES.includes(G.currentGoal)) {
-    G.currentGoal = null;
-    G.currentStatusText = 'Libre';
+  } finally {
+    if (miToken === tokenSecuencia) {
+      G.tareaEnEjecucion = false;
+      if (!GOALS_PERSISTENTES.includes(G.currentGoal)) {
+        G.currentGoal = null;
+        G.currentStatusText = 'Libre';
+      }
+    }
   }
 }
 

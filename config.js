@@ -33,14 +33,10 @@ module.exports = {
   AUTONOMO: true,
 
   // MODO DE CEREBRO:
-  //   false (recomendado, MODO HÍBRIDO) = las órdenes directas y claras se
-  //           ejecutan AL INSTANTE con reflejos, y la IA solo se usa para
-  //           conversación y órdenes complejas/ambiguas. El bot obedece
-  //           siempre, incluso si la IA remota está caída.
-  //   true  (MODO CEREBRO-FIRST) = TODAS las órdenes y la conversación pasan
-  //           por la IA primero. Solo úsalo si tu cerebro en Kaggle responde
-  //           rápido y de forma fiable (si no, el bot parece "atascado").
-  CEREBRO_FIRST: false,
+  //   true  (MODO CEREBRO-FIRST) = Control ejecutivo total para la IA.
+  //           Todas las órdenes y la conversación pasan por el LLM en Kaggle.
+  //           El código local actúa únicamente como actuador físico.
+  CEREBRO_FIRST: true,
 
   // APRENDIZAJE POR EXPERIENCIA: true = Kael registra el resultado de cada
   // acción (éxito/fracaso) en memoria.json, extrae lecciones y las usa en el
