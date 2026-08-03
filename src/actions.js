@@ -1295,7 +1295,7 @@ async function proteger(username) {
 function coincideFiltro(item, filtro) {
   const n = item.name;
   const f = (filtro || 'todos').toLowerCase();
-  if (['todos', 'todo', 'todo lo'].includes(f)) return true;
+  if (['todos', 'todo', 'todo lo', 'todo lo que tengas', 'objetos'].includes(f)) return true;
   if (['comida', 'carne', 'food', 'alimento'].includes(f)) {
     const comestibles = [
       'porkchop', 'beef', 'chicken', 'mutton', 'rabbit', 'cod', 'salmon',
@@ -1306,10 +1306,13 @@ function coincideFiltro(item, filtro) {
     ];
     return comestibles.some((x) => n.includes(x));
   }
-  if (['madera', 'wood', 'troncos'].includes(f)) return n.endsWith('_log') || n === 'log';
-  if (['minerales', 'menas', 'ore', 'mineral'].includes(f)) {
-    return n.endsWith('_ore') || n.includes('iron_ingot') || n.includes('gold_ingot') ||
-      n.includes('diamond') || n.includes('coal') || n.includes('copper_ingot');
+  if (['madera', 'wood', 'troncos', 'tronco', 'tablones'].includes(f)) return n.endsWith('_log') || n.endsWith('_planks') || n === 'log';
+  if (['piedra', 'stone', 'cobblestone', 'adoquin', 'adoquín'].includes(f)) {
+    return n.includes('cobblestone') || n.includes('stone') || n.includes('deepslate') || n.includes('granite') || n.includes('diorite') || n.includes('andesite');
+  }
+  if (['minerales', 'menas', 'ore', 'mineral', 'materiales'].includes(f)) {
+    return n.endsWith('_ore') || n.includes('raw_') || n.includes('iron') || n.includes('gold') ||
+      n.includes('diamond') || n.includes('coal') || n.includes('copper') || n.includes('cobblestone') || n.includes('stone');
   }
   if (['herramientas', 'tools', 'armas'].includes(f)) {
     return n.includes('_pickaxe') || n.includes('_axe') || n.includes('_sword') ||

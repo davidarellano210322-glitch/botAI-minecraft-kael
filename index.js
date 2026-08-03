@@ -320,6 +320,8 @@ function ticksParaAnochecer() {
 async function evaluarNecesidades() {
   if (G.tareaEnEjecucion || G.currentGoal || G.detenido || bot.isSleeping) return;
   if (procesando || colaMensajes.length > 0) return;
+  // Si un jugador ha hablado en los últimos 2 minutos, priorizar la conversación y no interrumpir con construcciones autónomas
+  if (Date.now() - ultimoMensajeJugador < 120000) return;
 
   try {
     const nocheYa = esDeNoche(bot);
