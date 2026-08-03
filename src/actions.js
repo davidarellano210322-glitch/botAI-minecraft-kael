@@ -644,10 +644,18 @@ async function explorar() {
   G.currentGoal = 'EXPLORAR';
   G.currentStatusText = 'Explorando el mapa';
   const p = G.bot.entity.position;
-  const dx = Math.round((Math.random() - 0.5) * 60);
-  const dz = Math.round((Math.random() - 0.5) * 60);
+  let dx = Math.round((Math.random() - 0.5) * 60);
+  let dz = Math.round((Math.random() - 0.5) * 60);
+  
+  // Evitar dirigirse al agua/mar si hay tierra en la dirección opuesta
+  const destinoBlock = G.bot.blockAt(p.offset(dx, 0, dz));
+  if (destinoBlock && ['water', 'flowing_water'].includes(destinoBlock.name)) {
+    dx = -dx;
+    dz = -dz;
+  }
+  
   G.bot.pathfinder.setGoal(new goals.GoalNear(p.x + dx, p.y, p.z + dz, 3));
-  return '¡A explorar! 🗺️';
+  return '¡A explorar en tierra firme! 🗺️';
 }
 
 async function picarMadera(cantidad = 4) {
@@ -866,7 +874,7 @@ async function cazar(tipo = 'animal', cantidad = 1) {
   let antes = contar();
   let obtenidos = 0;
 
-  const presa = () =>
+  const presaExacta = () =>
     bot.nearestEntity((e) => {
       if (!e.position || e.type !== 'mob') return false;
       const n = (e.name || '').toLowerCase();
@@ -879,6 +887,15 @@ async function cazar(tipo = 'animal', cantidad = 1) {
       if (['rabbit', 'conejo'].includes(t)) return n.includes('rabbit');
       return e.kind === 'Passive' || e.kind === 'Animal';
     });
+
+  const presaCualquiera = () =>
+    bot.nearestEntity((e) => {
+      if (!e.position || e.type !== 'mob') return false;
+      const n = (e.name || '').toLowerCase();
+      return ['pig', 'cow', 'sheep', 'chicken', 'rabbit', 'mooshroom'].includes(n);
+    });
+
+  const presa = () => presaExacta() || presaCualquiera();
 
   await equiparMejorArma();
   let animal = presa();
