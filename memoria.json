@@ -332,16 +332,16 @@
       "categoria": "fracaso:RECOLECTAR_CULTIVOS:general",
       "veces": 1,
       "cuando": 1785784763416
+    },
+    {
+      "texto": "Aprendí que IR_A_AGUA funciona: ¡Llegué al agua!",
+      "tipo": "exito",
+      "categoria": "exito:IR_A_AGUA:general",
+      "veces": 1,
+      "cuando": 1785785087718
     }
   ],
   "experiencias": [
-    {
-      "tipo": "PICAR_PIEDRA",
-      "objetivo": "",
-      "exito": true,
-      "reporte": "¡Listo! Conseguí 1 de 1 bloques de piedra. 🪨",
-      "cuando": 1785727796802
-    },
     {
       "tipo": "CAZAR",
       "objetivo": "animal",
@@ -894,6 +894,13 @@
       "exito": false,
       "reporte": "No veo cultivos maduros cerca.",
       "cuando": 1785784763413
+    },
+    {
+      "tipo": "IR_A_AGUA",
+      "objetivo": "",
+      "exito": true,
+      "reporte": "¡Llegué al agua!",
+      "cuando": 1785785087710
     }
   ],
   "stats": {
@@ -996,6 +1003,10 @@
     "MOVERSE_A": {
       "aciertos": 0,
       "fallos": 1
+    },
+    "IR_A_AGUA": {
+      "aciertos": 1,
+      "fallos": 0
     }
   }
 }

@@ -511,6 +511,7 @@ async function procesarConCerebro(username, message) {
 
   try {
     const estado = obtenerEstadoMundo(G);
+    estado.G = G;
     logger.info('IA', `Consultando cerebro para "${message}" (salud=${estado.salud}, hambre=${estado.hambre}, inventario=${estado.inventario.slice(0, 80)}...)`);
     logger.logJSON('ia_consulta', { jugador: username, mensaje: message, estado: { salud: estado.salud, hambre: estado.hambre, hora: estado.hora, deNoche: estado.deNoche, bioma: estado.bioma, hostiles: estado.hostiles, animales: estado.animales, inventario: estado.inventario.slice(0, 200) } });
     const resultado = await cerebro.consultarCerebro(message, estado);

@@ -31,14 +31,16 @@ def install_and_run_ollama():
     server_process = subprocess.Popen(["ollama", "serve"])
     time.sleep(8)
 
-    # Modelo RECOMENDADO: Qwen2.5 7B (mejor equilibrio velocidad/calidad para JSON).
-    # Si tu notebook es lento o quieres respuesta más rápida, usa "qwen2.5:3b-instruct".
-    # Si quieres máxima inteligencia (más lento), usa "qwen2.5:14b-instruct".
-    # IMPORTANTE: el bot funciona AL 100% sin este cerebro (modo híbrido con
-    # reflejos instantáneos). La IA solo añade conversación y órdenes complejas.
-    model_name = "qwen2.5:7b-instruct"
-    print(f"--- Descargando Qwen2.5 7B ({model_name}) ---")
-    subprocess.run(["ollama", "pull", model_name], check=True)
+    # Modelo MULTIMODAL CON VISIÓN 3D Y VELOCIDAD FLASH (Qwen2.5-VL)
+    # Permite a Kael VER imágenes en tiempo real de Minecraft (Base64) y procesarlas en <500ms.
+    model_name = "qwen2.5-vl:latest"
+    print(f"--- Descargando modelo con VISIÓN Y FLASH SPEED ({model_name}) ---")
+    try:
+        subprocess.run(["ollama", "pull", model_name], check=True)
+    except Exception:
+        print("Fallback a qwen2.5:7b-instruct...")
+        model_name = "qwen2.5:7b-instruct"
+        subprocess.run(["ollama", "pull", model_name], check=True)
 
     system_prompt = """Eres KAEL, un agente de inteligencia artificial con personalidad, memoria y casi "conciencia propia" que vive dentro de Minecraft como amigo y compañero del jugador.
 

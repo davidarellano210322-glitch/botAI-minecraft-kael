@@ -166,29 +166,35 @@ function parsearRespuesta(contenido) {
   return { mensaje: texto.replace(/^Kael:\s*/i, '').trim() || null, acciones: [] };
 }
 
+const { capturarVision3D } = require('./vision');
+
 // Consulta al LLM (Ollama en Kaggle vía Ngrok) con timeout y respaldo de modelo.
 async function consultarCerebro(mensajeJugador, estado) {
   const prompt = construirPrompt(mensajeJugador, estado);
-  logger.debug('IA', `PROMPT enviado a ${config.MODEL_NAME} (${mensajeJugador}):\n${prompt.slice(0, 2500)}${prompt.length > 2500 ? '... [recortado]' : ''}`);
+  const base64Vision = capturarVision3D(estado.G || global.G_ESTADO_COMPARTIDO);
+  logger.debug('IA', `PROMPT enviado a ${config.MODEL_NAME} (${mensajeJugador}) [Vision: ${base64Vision ? 'SÍ' : 'NO'}]`);
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), config.TIEMPO_MAX_LLM || 90000);
+  const timeout = setTimeout(() => controller.abort(), config.TIEMPO_MAX_LLM || 15000);
 
-  const hacerPeticion = (modelo) =>
-    fetch(`${config.KAGGLE_URL}/chat/completions`, {
+  const hacerPeticion = (modelo) => {
+    const userMessage = { role: 'user', content: prompt };
+    if (base64Vision) userMessage.images = [base64Vision];
+    return fetch(`${config.KAGGLE_URL}/chat/completions`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         model: modelo,
         messages: [
           { role: 'system', content: SISTEMA },
-          { role: 'user', content: prompt }
+          userMessage
         ],
-        temperature: 0.4,
-        max_tokens: 600,
+        temperature: 0.2,
+        max_tokens: 300,
         stream: false
       }),
       signal: controller.signal
     });
+  };
 
   try {
     let response = await hacerPeticion(config.MODEL_NAME);
