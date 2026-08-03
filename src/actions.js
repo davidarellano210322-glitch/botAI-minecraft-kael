@@ -620,10 +620,11 @@ async function explorar() {
   return '¡A explorar! 🗺️';
 }
 
-async function picarMadera(cantidad = 1) {
+async function picarMadera(cantidad = 4) {
   const bot = G.bot;
   G.currentGoal = 'PICAR_MADERA';
   await asegurarHerramienta('axe');
+  const metaCantidad = (cantidad && cantidad > 1) ? cantidad : 4;
   let obtenidos = 0;
   const ids = mcData().blocksArray
     .filter((b) => b.name.endsWith('_log') || b.name.endsWith('_stem') || b.name === 'log')
@@ -631,91 +632,106 @@ async function picarMadera(cantidad = 1) {
   const contar = () =>
     bot.inventory.items().filter((i) => i.name.endsWith('_log') || i.name.endsWith('_stem')).reduce((s, i) => s + i.count, 0);
   let antes = contar();
-  while (obtenidos < cantidad && !G.detenido && G.currentGoal === 'PICAR_MADERA') {
-    G.currentStatusText = `Talando madera (${obtenidos}/${cantidad})`;
-    let posiciones = bot.findBlocks({ matching: ids, maxDistance: 48, count: 4 });
+  while (obtenidos < metaCantidad && !G.detenido && G.currentGoal === 'PICAR_MADERA') {
+    G.currentStatusText = `Talando madera (${obtenidos}/${metaCantidad})`;
+    let posiciones = bot.findBlocks({ matching: ids, maxDistance: 48, count: 12 });
     if (!posiciones.length) {
       decir('No hay árboles a la vista... voy a buscar un bosque. 🔍');
       const bloque = await buscarBloqueExplorando(ids, 4);
       posiciones = bloque ? [bloque.position] : [];
     }
     if (!posiciones.length) {
-      logger.info('PICAR_MADERA', `Sin troncos a la vista (buscó en 48m y exploró). Obtenidos: ${obtenidos}/${cantidad}`);
+      logger.info('PICAR_MADERA', `Sin troncos a la vista (buscó en 48m y exploró). Obtenidos: ${obtenidos}/${metaCantidad}`);
       break;
     }
+    // Ordenar por distancia y por altura Y (talar árboles de abajo hacia arriba)
+    posiciones.sort((a, b) => {
+      const distA = bot.entity.position.distanceTo(a);
+      const distB = bot.entity.position.distanceTo(b);
+      if (Math.abs(distA - distB) < 3) return a.y - b.y; // misma cercanía -> picar el más bajo primero
+      return distA - distB;
+    });
+
     let picado = false;
     for (const pos of posiciones) {
-      if (G.detenido) break;
+      if (G.detenido || obtenidos >= metaCantidad) break;
       const bloque = bot.blockAt(pos);
-      if (!bloque) continue;
-      if (await cavarBloqueRobusto(bloque)) { picado = true; break; }
+      if (!bloque || !ids.includes(bloque.type)) continue;
+      if (await cavarBloqueRobusto(bloque)) {
+        picado = true;
+        await esperar(200);
+        const ahora = contar();
+        if (ahora > antes) { obtenidos += ahora - antes; antes = ahora; }
+        else obtenidos++;
+      }
     }
     if (!picado) {
-      logger.info('PICAR_MADERA', `No pude picar ninguno de ${posiciones.length} tronco(s) candidato(s). Obtenidos: ${obtenidos}/${cantidad}`);
+      logger.info('PICAR_MADERA', `No pude picar ninguno de ${posiciones.length} tronco(s) candidato(s). Obtenidos: ${obtenidos}/${metaCantidad}`);
       break;
     }
-    await esperar(400);
-    const ahora = contar();
-    if (ahora > antes) { obtenidos += ahora - antes; antes = ahora; }
-    else obtenidos++;
   }
-  logger.info('PICAR_MADERA', `Finalizado: ${obtenidos}/${cantidad} troncos (meta)`);
+  logger.info('PICAR_MADERA', `Finalizado: ${obtenidos}/${metaCantidad} troncos (meta)`);
   if (G.currentGoal === 'PICAR_MADERA') {
     G.currentGoal = null;
     G.currentStatusText = 'Libre';
   }
   return obtenidos > 0
-    ? `¡Listo! Conseguí ${obtenidos} de ${cantidad} bloques de madera. 🪵`
-    : 'No encontré árboles cerca.';
+    ? `¡Listo! Conseguí ${obtenidos} de ${metaCantidad} bloques de madera. 🪵`
+    : 'No encontré árboles cerca para talar.';
 }
 
-async function picarPiedra(cantidad = 1) {
+async function picarPiedra(cantidad = 4) {
   const bot = G.bot;
   G.currentGoal = 'PICAR_PIEDRA';
   await asegurarHerramienta('pickaxe');
+  const metaCantidad = (cantidad && cantidad > 1) ? cantidad : 4;
   let obtenidos = 0;
-  const ids = ['stone', 'cobblestone', 'cobbled_deepslate', 'deepslate', 'granite', 'diorite', 'andesite', 'tuff']
+  const ids = ['stone', 'cobblestone', 'cobbled_deepslate', 'deepslate', 'granite', 'diorite', 'andesite', 'tuff', 'dirt', 'grass_block']
     .map((n) => mcData().blocksByName[n]?.id)
     .filter(Boolean);
   const contar = () =>
-    bot.inventory.items().filter((i) => ['cobblestone', 'cobbled_deepslate'].includes(i.name)).reduce((s, i) => s + i.count, 0);
+    bot.inventory.items().filter((i) => ['cobblestone', 'cobbled_deepslate', 'dirt'].includes(i.name)).reduce((s, i) => s + i.count, 0);
   let antes = contar();
-  while (obtenidos < cantidad && !G.detenido && G.currentGoal === 'PICAR_PIEDRA') {
-    G.currentStatusText = `Picando piedra (${obtenidos}/${cantidad})`;
-    let posiciones = bot.findBlocks({ matching: ids, maxDistance: 48, count: 4 });
+  while (obtenidos < metaCantidad && !G.detenido && G.currentGoal === 'PICAR_PIEDRA') {
+    G.currentStatusText = `Picando piedra/tierra (${obtenidos}/${metaCantidad})`;
+    let posiciones = bot.findBlocks({ matching: ids, maxDistance: 48, count: 12 });
     if (!posiciones.length) {
-      decir('No hay piedra a la vista... voy a buscar más. ⛏️');
+      decir('No hay piedra ni tierra a la vista... voy a buscar más. ⛏️');
       const bloque = await buscarBloqueExplorando(ids, 3);
       posiciones = bloque ? [bloque.position] : [];
     }
     if (!posiciones.length) {
-      logger.info('PICAR_PIEDRA', `Sin piedra a la vista. Obtenidos: ${obtenidos}/${cantidad}`);
+      logger.info('PICAR_PIEDRA', `Sin bloques a la vista. Obtenidos: ${obtenidos}/${metaCantidad}`);
       break;
     }
+    posiciones.sort((a, b) => bot.entity.position.distanceTo(a) - bot.entity.position.distanceTo(b));
+
     let picado = false;
     for (const pos of posiciones) {
-      if (G.detenido) break;
+      if (G.detenido || obtenidos >= metaCantidad) break;
       const bloque = bot.blockAt(pos);
-      if (!bloque) continue;
-      if (await cavarBloqueRobusto(bloque)) { picado = true; break; }
+      if (!bloque || !ids.includes(bloque.type)) continue;
+      if (await cavarBloqueRobusto(bloque)) {
+        picado = true;
+        await esperar(200);
+        const ahora = contar();
+        if (ahora > antes) { obtenidos += ahora - antes; antes = ahora; }
+        else obtenidos++;
+      }
     }
     if (!picado) {
-      logger.info('PICAR_PIEDRA', `No pude picar ninguno de ${posiciones.length} bloque(s) candidato(s). Obtenidos: ${obtenidos}/${cantidad}`);
+      logger.info('PICAR_PIEDRA', `No pude picar ninguno de ${posiciones.length} bloque(s) candidato(s). Obtenidos: ${obtenidos}/${metaCantidad}`);
       break;
     }
-    await esperar(400);
-    const ahora = contar();
-    if (ahora > antes) { obtenidos += ahora - antes; antes = ahora; }
-    else obtenidos++;
   }
-  logger.info('PICAR_PIEDRA', `Finalizado: ${obtenidos}/${cantidad} piedra (meta)`);
+  logger.info('PICAR_PIEDRA', `Finalizado: ${obtenidos}/${metaCantidad} bloques (meta)`);
   if (G.currentGoal === 'PICAR_PIEDRA') {
     G.currentGoal = null;
     G.currentStatusText = 'Libre';
   }
   return obtenidos > 0
-    ? `¡Listo! Conseguí ${obtenidos} de ${cantidad} bloques de piedra. 🪨`
-    : 'No encontré piedra cerca.';
+    ? `¡Listo! Conseguí ${obtenidos} de ${metaCantidad} bloques de piedra/tierra. ⛏️`
+    : 'No encontré bloques cerca para picar.';
 }
 
 async function minarMena(tipo = 'iron', cantidad = 1) {
