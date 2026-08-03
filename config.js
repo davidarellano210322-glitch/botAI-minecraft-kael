@@ -1,9 +1,21 @@
+const fs = require('fs');
+const path = require('path');
+const envPath = path.join(__dirname, '.env');
+if (fs.existsSync(envPath)) {
+  const envContent = fs.readFileSync(envPath, 'utf8');
+  envContent.split('\n').forEach((line) => {
+    const parts = line.split('=');
+    if (parts.length >= 2) {
+      const key = parts[0].trim();
+      const val = parts.slice(1).join('=').trim();
+      if (key && val && !process.env[key]) process.env[key] = val;
+    }
+  });
+}
+
 module.exports = {
-  // Reemplaza esta URL con la URL de Ngrok que te genera tu Notebook de Kaggle.
-  // IMPORTANTE: si el notebook está apagado o la URL cambió, el bot sigue
-  // funcionando al 100% con sus reflejos (órdenes directas). La IA solo se
-  // usa para conversación y órdenes complejas/ambiguas.
-  KAGGLE_URL: "https://smilingly-granny-womb.ngrok-free.dev/v1",
+  // URL de Ngrok leída desde el archivo local .env o variable de entorno
+  KAGGLE_URL: process.env.KAGGLE_URL || "https://TU-URL-DE-NGROK.ngrok-free.dev/v1",
 
   // Puerto que te da Minecraft cuando le das a "Abrir en LAN"
   PUERTO_LAN: 61514,

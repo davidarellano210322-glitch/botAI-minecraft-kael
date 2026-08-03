@@ -68,11 +68,11 @@
       "cuando": 1785783281823
     },
     {
-      "texto": "Aprendí que PICAR_PIEDRA funciona: consigo piedra picando bloques cercanos.",
+      "texto": "Aprendí que PICAR_PIEDRA funciona: ¡Listo! Conseguí 5 de 5 bloques de piedra/tierra. ⛏️",
       "tipo": "exito",
       "categoria": "exito:PICAR_PIEDRA:general",
-      "veces": 13,
-      "cuando": 1785783281823
+      "veces": 14,
+      "cuando": 1785787318843
     },
     {
       "texto": "Aprendí que MINAR (iron) funciona: encuentro menas de hierro cavando un poco.",
@@ -267,15 +267,15 @@
       "texto": "Aprendí que SEGUIR_JUGADOR funciona: ¡Voy contigo, no te suelto!",
       "tipo": "exito",
       "categoria": "exito:SEGUIR_JUGADOR:general",
-      "veces": 7,
-      "cuando": 1785785588964
+      "veces": 8,
+      "cuando": 1785787246858
     },
     {
-      "texto": "Aprendí que PICAR_MADERA funciona: consigo madera talando árboles.",
+      "texto": "Aprendí que PICAR_MADERA funciona: Es de noche y hay monstruos afuera. Me quedo a tu lado protegiéndote hasta que amanezca. 🌙⚔️",
       "tipo": "exito",
       "categoria": "exito:PICAR_MADERA:general",
-      "veces": 5,
-      "cuando": 1785783281823
+      "veces": 6,
+      "cuando": 1785787311739
     },
     {
       "texto": "Aprendí que EQUIPAR_MEJOR funciona: me equipa la mejor armadura y arma que tengo.",
@@ -346,51 +346,23 @@
       "categoria": "exito:REPORTAR_ESTADO:general",
       "veces": 1,
       "cuando": 1785785554909
+    },
+    {
+      "texto": "Intento de CAZAR (rabbit) fallido: Busqué por todos lados pero no encontré animales para cazar.",
+      "tipo": "CAZAR",
+      "categoria": "fracaso:CAZAR:rabbit",
+      "veces": 2,
+      "cuando": 1785787512746
+    },
+    {
+      "texto": "Aprendí que EXPLORAR funciona: ¡A explorar en tierra firme! 🗺️",
+      "tipo": "exito",
+      "categoria": "exito:EXPLORAR:general",
+      "veces": 1,
+      "cuando": 1785787512754
     }
   ],
   "experiencias": [
-    {
-      "tipo": "CAZAR",
-      "objetivo": "animal",
-      "exito": false,
-      "reporte": "Busqué por todos lados pero no encontré animales para cazar.",
-      "cuando": 1785727934933
-    },
-    {
-      "tipo": "CAZAR",
-      "objetivo": "animal",
-      "exito": false,
-      "reporte": "Busqué por todos lados pero no encontré animales para cazar.",
-      "cuando": 1785727966470
-    },
-    {
-      "tipo": "SEGUIR_JUGADOR",
-      "objetivo": "",
-      "exito": true,
-      "reporte": "¡Voy contigo, no te suelto!",
-      "cuando": 1785727986178
-    },
-    {
-      "tipo": "CAZAR",
-      "objetivo": "animal",
-      "exito": false,
-      "reporte": "Busqué por todos lados pero no encontré animales para cazar.",
-      "cuando": 1785727986556
-    },
-    {
-      "tipo": "REPORTAR_INVENTARIO",
-      "objetivo": "",
-      "exito": true,
-      "reporte": "Llevo encima: 5x Andesite, 7x Stick, 111x Cobblestone, 2x Gravel, 1x Wooden Axe, 1x Bone, 1x Wooden Sword, 1x Wooden Pickaxe, 3x Spruce Sapling, 1x Sp",
-      "cuando": 1785728006537
-    },
-    {
-      "tipo": "SEGUIR_JUGADOR",
-      "objetivo": "",
-      "exito": true,
-      "reporte": "¡Voy contigo, no te suelto!",
-      "cuando": 1785728172393
-    },
     {
       "tipo": "SEGUIR_JUGADOR",
       "objetivo": "",
@@ -908,6 +880,48 @@
       "exito": true,
       "reporte": "🛡️ Modo guardaespaldas activado. ¡Nadie te tocará mientras yo esté aquí!",
       "cuando": 1785785627529
+    },
+    {
+      "tipo": "CAZAR",
+      "objetivo": "rabbit",
+      "exito": false,
+      "reporte": "Busqué por todos lados pero no encontré animales para cazar.",
+      "cuando": 1785787103787
+    },
+    {
+      "tipo": "SEGUIR_JUGADOR",
+      "objetivo": "",
+      "exito": true,
+      "reporte": "¡Voy contigo, no te suelto!",
+      "cuando": 1785787246855
+    },
+    {
+      "tipo": "PICAR_MADERA",
+      "objetivo": "",
+      "exito": true,
+      "reporte": "Es de noche y hay monstruos afuera. Me quedo a tu lado protegiéndote hasta que amanezca. 🌙⚔️",
+      "cuando": 1785787311737
+    },
+    {
+      "tipo": "PICAR_PIEDRA",
+      "objetivo": "",
+      "exito": true,
+      "reporte": "¡Listo! Conseguí 5 de 5 bloques de piedra/tierra. ⛏️",
+      "cuando": 1785787318842
+    },
+    {
+      "tipo": "CAZAR",
+      "objetivo": "rabbit",
+      "exito": false,
+      "reporte": "Busqué por todos lados pero no encontré animales para cazar.",
+      "cuando": 1785787512744
+    },
+    {
+      "tipo": "EXPLORAR",
+      "objetivo": "",
+      "exito": true,
+      "reporte": "¡A explorar en tierra firme! 🗺️",
+      "cuando": 1785787512752
     }
   ],
   "stats": {
@@ -928,7 +942,7 @@
       "fallos": 2
     },
     "PICAR_MADERA": {
-      "aciertos": 43,
+      "aciertos": 44,
       "fallos": 2
     },
     "DETENERSE": {
@@ -941,10 +955,10 @@
     },
     "CAZAR": {
       "aciertos": 10,
-      "fallos": 1
+      "fallos": 3
     },
     "PICAR_PIEDRA": {
-      "aciertos": 33,
+      "aciertos": 34,
       "fallos": 2
     },
     "COLOCAR_MESA": {
@@ -960,7 +974,7 @@
       "fallos": 1
     },
     "SEGUIR_JUGADOR": {
-      "aciertos": 49,
+      "aciertos": 50,
       "fallos": 0
     },
     "REPORTAR_APRENDIZAJE": {
@@ -988,7 +1002,7 @@
       "fallos": 0
     },
     "EXPLORAR": {
-      "aciertos": 4,
+      "aciertos": 5,
       "fallos": 0
     },
     "COLOCAR_ANTORCHA": {

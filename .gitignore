@@ -13,3 +13,8 @@ logs/
 # Copias de seguridad locales
 *.bak
 memoria.json.bak
+
+# Variables de entorno privadas (Secrets)
+.env
+.env.local
+
