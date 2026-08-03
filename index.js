@@ -387,12 +387,10 @@ async function evaluarNecesidades() {
       }
     }
 
-    if (hayJugadorOnline) return;
-
-    // 5) SIN HERRAMIENTAS → fabricar cadena completa (solo si está solo)
+    // 5) SIN HERRAMIENTAS → fabricar cadena completa
     if (sinHerramientas) {
-      logger.info('AUTONOMO', 'Solo en el mundo y sin herramientas: fabricando cadena completa.');
-      decir('Voy a fabricarme herramientas para trabajar mejor. 🔨');
+      logger.info('AUTONOMO', 'Practicando en modo AFK: fabricando herramientas en cadena.');
+      decir('Practicando por mi cuenta: voy a fabricarme herramientas para mejorar. 🔨');
       await ejecutarSecuencia(bot.username, [
         { tipo: 'PICAR_MADERA', cantidad: 4 },
         { tipo: 'FABRICAR', objetivo: 'tablones', cantidad: 16 },

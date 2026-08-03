@@ -218,8 +218,8 @@
       "texto": "Aprendí que PROTEGER_JUGADOR (Fuu_Shiet72) funciona: 🛡️ Modo guardaespaldas activado. ¡Nadie te tocará mientras yo esté aquí!",
       "tipo": "exito",
       "categoria": "exito:PROTEGER_JUGADOR:Fuu_Shiet72",
-      "veces": 1,
-      "cuando": 1785730080346
+      "veces": 2,
+      "cuando": 1785785627532
     },
     {
       "texto": "Intento de ATACAR (este individuo) fallido: No encuentro \"este individuo\" y no veo criaturas cerca.",
@@ -267,8 +267,8 @@
       "texto": "Aprendí que SEGUIR_JUGADOR funciona: ¡Voy contigo, no te suelto!",
       "tipo": "exito",
       "categoria": "exito:SEGUIR_JUGADOR:general",
-      "veces": 4,
-      "cuando": 1785784734355
+      "veces": 7,
+      "cuando": 1785785588964
     },
     {
       "texto": "Aprendí que PICAR_MADERA funciona: consigo madera talando árboles.",
@@ -339,44 +339,16 @@
       "categoria": "exito:IR_A_AGUA:general",
       "veces": 1,
       "cuando": 1785785087718
+    },
+    {
+      "texto": "Aprendí que REPORTAR_ESTADO funciona: Estado: ❤️ 5/20 | 🍗 16/20 | ☀️ día (hora 2139) | bioma: desconocido | lluvia | hostiles cerca: ninguno.",
+      "tipo": "exito",
+      "categoria": "exito:REPORTAR_ESTADO:general",
+      "veces": 1,
+      "cuando": 1785785554909
     }
   ],
   "experiencias": [
-    {
-      "tipo": "CAZAR",
-      "objetivo": "animal",
-      "exito": false,
-      "reporte": "Busqué por todos lados pero no encontré animales para cazar.",
-      "cuando": 1785727816305
-    },
-    {
-      "tipo": "MINAR",
-      "objetivo": "coal",
-      "exito": true,
-      "reporte": "¡Conseguí 1 de 1 de coal! ⛏️",
-      "cuando": 1785727823154
-    },
-    {
-      "tipo": "CAZAR",
-      "objetivo": "animal",
-      "exito": false,
-      "reporte": "Busqué por todos lados pero no encontré animales para cazar.",
-      "cuando": 1785727837570
-    },
-    {
-      "tipo": "ATACAR",
-      "objetivo": "enderman",
-      "exito": false,
-      "reporte": "No encuentro \"enderman\" y no veo criaturas cerca.",
-      "cuando": 1785727849809
-    },
-    {
-      "tipo": "CAZAR",
-      "objetivo": "animal",
-      "exito": false,
-      "reporte": "Busqué por todos lados pero no encontré animales para cazar.",
-      "cuando": 1785727875691
-    },
     {
       "tipo": "CAZAR",
       "objetivo": "animal",
@@ -901,6 +873,41 @@
       "exito": true,
       "reporte": "¡Llegué al agua!",
       "cuando": 1785785087710
+    },
+    {
+      "tipo": "SEGUIR_JUGADOR",
+      "objetivo": "",
+      "exito": true,
+      "reporte": "¡Voy contigo, no te suelto!",
+      "cuando": 1785785430348
+    },
+    {
+      "tipo": "SEGUIR_JUGADOR",
+      "objetivo": "",
+      "exito": true,
+      "reporte": "¡Voy contigo, no te suelto!",
+      "cuando": 1785785462871
+    },
+    {
+      "tipo": "REPORTAR_ESTADO",
+      "objetivo": "",
+      "exito": true,
+      "reporte": "Estado: ❤️ 5/20 | 🍗 16/20 | ☀️ día (hora 2139) | bioma: desconocido | lluvia | hostiles cerca: ninguno.",
+      "cuando": 1785785554908
+    },
+    {
+      "tipo": "SEGUIR_JUGADOR",
+      "objetivo": "",
+      "exito": true,
+      "reporte": "¡Voy contigo, no te suelto!",
+      "cuando": 1785785588956
+    },
+    {
+      "tipo": "PROTEGER_JUGADOR",
+      "objetivo": "Fuu_Shiet72",
+      "exito": true,
+      "reporte": "🛡️ Modo guardaespaldas activado. ¡Nadie te tocará mientras yo esté aquí!",
+      "cuando": 1785785627529
     }
   ],
   "stats": {
@@ -913,7 +920,7 @@
       "fallos": 0
     },
     "PROTEGER_JUGADOR": {
-      "aciertos": 7,
+      "aciertos": 8,
       "fallos": 0
     },
     "RECOLECTAR_CULTIVOS": {
@@ -953,7 +960,7 @@
       "fallos": 1
     },
     "SEGUIR_JUGADOR": {
-      "aciertos": 46,
+      "aciertos": 49,
       "fallos": 0
     },
     "REPORTAR_APRENDIZAJE": {
@@ -977,7 +984,7 @@
       "fallos": 0
     },
     "REPORTAR_ESTADO": {
-      "aciertos": 2,
+      "aciertos": 3,
       "fallos": 0
     },
     "EXPLORAR": {
