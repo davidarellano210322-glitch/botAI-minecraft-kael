@@ -323,8 +323,8 @@ function ticksParaAnochecer() {
 async function evaluarNecesidades() {
   if (G.tareaEnEjecucion || G.currentGoal || G.detenido || bot.isSleeping) return;
   if (procesando || colaMensajes.length > 0) return;
-  // Si un jugador ha hablado en los últimos 2 minutos, priorizar la conversación y no interrumpir con construcciones autónomas
-  if (Date.now() - ultimoMensajeJugador < 120000) return;
+  // Si un jugador ha hablado en los últimos 10 segundos, esperar antes de iniciar tareas autónomas
+  if (Date.now() - ultimoMensajeJugador < 10000) return;
 
   try {
     const nocheYa = esDeNoche(bot);
@@ -572,6 +572,13 @@ async function resolverOrdenRapida(username, message) {
     decir('¡Entendido! Me detengo inmediatamente y me quedo a tu lado. ✋🛡️');
     await acciones.equiparEquipoCompleto();
     await acciones.irAJugador(username);
+    return true;
+  }
+
+  if (/(practica|autoentrena|autoentrenate|juega sola|aprende sola|entrenate|entrenate sola)/i.test(msg)) {
+    decir('¡Entendido! Me pongo en modo auto-entrenamiento AFK. Voy a explorar, cazar y practicar crafteos por mi cuenta. 🧠✨');
+    ultimoMensajeJugador = 0;
+    await practicarAprendizaje();
     return true;
   }
 
