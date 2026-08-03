@@ -246,8 +246,8 @@
       "texto": "Aprendí que ATACAR (jugador Fuu_Shiet72) funciona: No voy a atacar a un jugador. ¿Quieres que ataque a alguna criatura? 🛡️",
       "tipo": "exito",
       "categoria": "exito:ATACAR:jugador Fuu_Shiet72",
-      "veces": 2,
-      "cuando": 1785783039300
+      "veces": 4,
+      "cuando": 1785784746205
     },
     {
       "texto": "Intento de REMOVER_BLOQUE (cobblestone) fallido: No veo cobblestone cerca para quitar.",
@@ -267,8 +267,8 @@
       "texto": "Aprendí que SEGUIR_JUGADOR funciona: ¡Voy contigo, no te suelto!",
       "tipo": "exito",
       "categoria": "exito:SEGUIR_JUGADOR:general",
-      "veces": 3,
-      "cuando": 1785783027013
+      "veces": 4,
+      "cuando": 1785784734355
     },
     {
       "texto": "Aprendí que PICAR_MADERA funciona: consigo madera talando árboles.",
@@ -318,44 +318,23 @@
       "categoria": "exito:CULTIVAR_HUERTO:general",
       "veces": 3,
       "cuando": 1785783281823
+    },
+    {
+      "texto": "Intento de MOVERSE_A (x,-64,z) fallido: No sé a dónde ir.",
+      "tipo": "MOVERSE_A",
+      "categoria": "fracaso:MOVERSE_A:x,-64,z",
+      "veces": 1,
+      "cuando": 1785784763390
+    },
+    {
+      "texto": "Intento de RECOLECTAR_CULTIVOS fallido: No veo cultivos maduros cerca.",
+      "tipo": "RECOLECTAR_CULTIVOS",
+      "categoria": "fracaso:RECOLECTAR_CULTIVOS:general",
+      "veces": 1,
+      "cuando": 1785784763416
     }
   ],
   "experiencias": [
-    {
-      "tipo": "CAZAR",
-      "objetivo": "animal",
-      "exito": false,
-      "reporte": "Busqué por todos lados pero no encontré animales para cazar.",
-      "cuando": 1785727576105
-    },
-    {
-      "tipo": "SEGUIR_JUGADOR",
-      "objetivo": "",
-      "exito": true,
-      "reporte": "¡Voy contigo, no te suelto!",
-      "cuando": 1785727665242
-    },
-    {
-      "tipo": "CAZAR",
-      "objetivo": "animal",
-      "exito": false,
-      "reporte": "Busqué por todos lados pero no encontré animales para cazar.",
-      "cuando": 1785727769801
-    },
-    {
-      "tipo": "EQUIPAR_MEJOR",
-      "objetivo": "",
-      "exito": true,
-      "reporte": "¡Equipado con lo mejor que llevo! 🛡️",
-      "cuando": 1785727775845
-    },
-    {
-      "tipo": "REPORTAR_ESTADO",
-      "objetivo": "",
-      "exito": true,
-      "reporte": "Estado: ❤️ 1/20 | 🍗 4/20 | ☀️ día (hora 39) | bioma: desconocido | despejado | hostiles cerca: ninguno.",
-      "cuando": 1785727775880
-    },
     {
       "tipo": "PICAR_PIEDRA",
       "objetivo": "",
@@ -880,6 +859,41 @@
       "exito": false,
       "reporte": "No sé fabricar \"refugio con eso\".",
       "cuando": 1785783089056
+    },
+    {
+      "tipo": "SEGUIR_JUGADOR",
+      "objetivo": "",
+      "exito": true,
+      "reporte": "¡Voy contigo, no te suelto!",
+      "cuando": 1785784734351
+    },
+    {
+      "tipo": "ATACAR",
+      "objetivo": "jugador Fuu_Shiet72",
+      "exito": true,
+      "reporte": "No voy a atacar a un jugador. ¿Quieres que ataque a alguna criatura? 🛡️",
+      "cuando": 1785784743913
+    },
+    {
+      "tipo": "ATACAR",
+      "objetivo": "jugador Fuu_Shiet72",
+      "exito": true,
+      "reporte": "No voy a atacar a un jugador. ¿Quieres que ataque a alguna criatura? 🛡️",
+      "cuando": 1785784746204
+    },
+    {
+      "tipo": "MOVERSE_A",
+      "objetivo": "x,-64,z",
+      "exito": false,
+      "reporte": "No sé a dónde ir.",
+      "cuando": 1785784763388
+    },
+    {
+      "tipo": "RECOLECTAR_CULTIVOS",
+      "objetivo": "",
+      "exito": false,
+      "reporte": "No veo cultivos maduros cerca.",
+      "cuando": 1785784763413
     }
   ],
   "stats": {
@@ -897,7 +911,7 @@
     },
     "RECOLECTAR_CULTIVOS": {
       "aciertos": 4,
-      "fallos": 1
+      "fallos": 2
     },
     "PICAR_MADERA": {
       "aciertos": 43,
@@ -908,7 +922,7 @@
       "fallos": 0
     },
     "ATACAR": {
-      "aciertos": 22,
+      "aciertos": 24,
       "fallos": 1
     },
     "CAZAR": {
@@ -932,7 +946,7 @@
       "fallos": 1
     },
     "SEGUIR_JUGADOR": {
-      "aciertos": 45,
+      "aciertos": 46,
       "fallos": 0
     },
     "REPORTAR_APRENDIZAJE": {
@@ -976,6 +990,10 @@
       "fallos": 4
     },
     "REMOVER_BLOQUE": {
+      "aciertos": 0,
+      "fallos": 1
+    },
+    "MOVERSE_A": {
       "aciertos": 0,
       "fallos": 1
     }

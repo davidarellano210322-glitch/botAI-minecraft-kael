@@ -469,7 +469,7 @@ async function ejecutarSecuencia(username, pasos, origen = 'SECUENCIA') {
         if (config.APRENDIZAJE !== false) aprendizaje.registrarResultado({ ...paso, tipo: tipoNormalizado }, reporte);
         // Recordar la última acción ejecutada (para vincular feedback del jugador)
         G.ultimaAccion = { tipo: tipoNormalizado, objetivo: paso.objetivo || null, cuando: Date.now() };
-        if (reporte && !G.detenido && miToken === tokenSecuencia) decir(reporte);
+        if (reporte && origen !== 'IA' && !G.detenido && miToken === tokenSecuencia) decir(reporte);
       } else if (paso.tipo && paso.tipo !== 'NINGUNA') {
         logger.info('ACCION', `❌ [${origen}] La IA pidió "${paso.tipo}" que NO existe en el catálogo. Se registra como lección.`);
         if (config.APRENDIZAJE !== false) {

@@ -625,6 +625,19 @@ async function moverseA(objetivo) {
   return `Llegué a ${objetivo || `${destino.x},${destino.y},${destino.z}`}.`;
 }
 
+async function irAAgua() {
+  const bot = G.bot;
+  const agua = bot.findBlock({ matching: (b) => b.name === 'water' || b.name === 'flowing_water', maxDistance: 48 });
+  if (!agua) return 'No veo agua o mar cerca a donde ir.';
+  G.currentGoal = 'IR_A_AGUA';
+  try {
+    await bot.pathfinder.goto(new goals.GoalNear(agua.position.x, agua.position.y, agua.position.z, 1));
+  } catch (e) {}
+  G.currentGoal = null;
+  G.currentStatusText = 'Libre';
+  return '¡Llegué al agua!';
+}
+
 async function explorar() {
   detener();
   G.detenido = false; // no cancelar el resto de una secuencia compuesta
@@ -1628,6 +1641,7 @@ async function fabricarCamaYDormir() {
 const MAPA_ACCIONES = {
   'SEGUIR_JUGADOR': (paso, username) => seguirJugador(username),
   'IR_A_JUGADOR': (paso, username) => irAJugador(username),
+  'IR_A_AGUA': () => irAAgua(),
   'MOVERSE_A': (paso) => moverseA(paso.objetivo || paso.destino),
   'EXPLORAR': () => explorar(),
   'DETENERSE': () => detenerConMensaje(),
@@ -1679,6 +1693,7 @@ const SINONIMOS_ACCION = {
   pescar: 'PESCAR', pesca: 'PESCAR',
   seguir: 'SEGUIR_JUGADOR', seguirjugador: 'SEGUIR_JUGADOR', sigueme: 'SEGUIR_JUGADOR', venir: 'SEGUIR_JUGADOR', ven: 'SEGUIR_JUGADOR',
   irjugador: 'IR_A_JUGADOR', ir: 'IR_A_JUGADOR', acercate: 'IR_A_JUGADOR', acercarse: 'IR_A_JUGADOR', iraljugador: 'IR_A_JUGADOR',
+  iragua: 'IR_A_AGUA', iralagua: 'IR_A_AGUA', vealagua: 'IR_A_AGUA', metetealagua: 'IR_A_AGUA', agua: 'IR_A_AGUA', playa: 'IR_A_AGUA', mar: 'IR_A_AGUA', rio: 'IR_A_AGUA',
   proteger: 'PROTEGER_JUGADOR', protegerjugador: 'PROTEGER_JUGADOR', guardaespaldas: 'PROTEGER_JUGADOR',
   atacar: 'ATACAR', ataque: 'ATACAR', atacamob: 'ATACAR', pelear: 'ATACAR', matar: 'ATACAR', eliminar: 'ATACAR', golpear: 'ATACAR',
   fabricar: 'FABRICAR', fabrica: 'FABRICAR', craftear: 'FABRICAR', craft: 'FABRICAR', crear: 'FABRICAR', crearobjeto: 'FABRICAR',
