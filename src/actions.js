@@ -527,7 +527,7 @@ function detenerConMensaje() {
   return 'Me detengo. Estoy listo para lo que necesites. ✋';
 }
 
-// Combate contra una entidad concreta, respetando el estado previo.
+// Combate contra una entidad concreta con saltos críticos y esquiva lateral.
 async function combatirEntidad(entidad, maxTurnos = 60) {
   const bot = G.bot;
   if (G.currentGoal === 'DEFENDER') return; // ya hay un combate en curso
@@ -536,29 +536,46 @@ async function combatirEntidad(entidad, maxTurnos = 60) {
   await equiparMejorArma();
   let turnos = 0;
   let sinAvance = 0; // si no conseguimos acercarnos, rendirse antes
-  while (!G.detenido && G.currentGoal === 'DEFENDER' && bot.entities[entidad.id] && turnos < maxTurnos) {
-    try {
+  let direcccionStrafe = Math.random() > 0.5 ? 'left' : 'right';
+
+  try {
+    while (!G.detenido && G.currentGoal === 'DEFENDER' && bot.entities[entidad.id] && turnos < maxTurnos) {
       if (!entidad.position) break;
       const d = bot.entity.position.distanceTo(entidad.position);
       if (d > 2.5) {
+        bot.setControlState('left', false);
+        bot.setControlState('right', false);
         bot.pathfinder.setGoal(new goals.GoalFollow(entidad, 1.5), true);
         sinAvance++;
       } else {
         bot.pathfinder.setGoal(null);
         await bot.lookAt(entidad.position.offset(0, 0.5, 0), true);
+        // MANOS INTELIGENTES: Salto Crítico (Jump-Crit) para causar 150% de daño
+        if (bot.entity.onGround) {
+          bot.setControlState('jump', true);
+          await esperar(120);
+          bot.setControlState('jump', false);
+        }
+        // Esquiva lateral (Strafing)
+        bot.setControlState(direcccionStrafe, true);
         bot.attack(entidad);
         sinAvance = 0;
+        if (turnos % 4 === 0) direcccionStrafe = direcccionStrafe === 'left' ? 'right' : 'left';
       }
-      await esperar(350);
+      await esperar(300);
       turnos++;
-      if (sinAvance > 20) break; // ~7s sin poder acercarnos: objetivo inalcanzable
-    } catch (e) {
-      break;
+      if (sinAvance > 20) break; // ~7s sin poder acercarnos
     }
-  }
-  if (G.currentGoal === 'DEFENDER') {
-    G.currentGoal = previo;
-    G.currentStatusText = previo === 'PROTEGER' ? `Protegiendo a ${G.targetToProtect}` : 'Libre';
+  } finally {
+    try {
+      bot.setControlState('jump', false);
+      bot.setControlState('left', false);
+      bot.setControlState('right', false);
+    } catch (e) {}
+    if (G.currentGoal === 'DEFENDER') {
+      G.currentGoal = previo;
+      G.currentStatusText = previo === 'PROTEGER' ? `Protegiendo a ${G.targetToProtect}` : 'Libre';
+    }
   }
 }
 
