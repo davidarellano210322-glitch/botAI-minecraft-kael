@@ -150,14 +150,8 @@ node ver_log.js --seguir
 node ver_log.js --eventos 10
 ```
 
----
-
 ## 📜 Licencia
 
-Este proyecto está bajo la Licencia [MIT](LICENSE). Libre para usar, modificar y distribuir.
+Este proyecto está bajo la Licencia MIT. Libre para usar, modificar y distribuir.
 
----
-
-<p align="center">
-  Desarrollado con ❤️ para llevar la Inteligencia Artificial Autónoma a Minecraft.
-</p>
+Desarrollado con ❤️ para llevar la Inteligencia Artificial Autónoma a Minecraft.
