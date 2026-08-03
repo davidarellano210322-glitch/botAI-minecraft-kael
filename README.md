@@ -153,5 +153,3 @@ node ver_log.js --eventos 10
 ## 📜 Licencia
 
 Este proyecto está bajo la Licencia MIT. Libre para usar, modificar y distribuir.
-
-Desarrollado con ❤️ para llevar la Inteligencia Artificial Autónoma a Minecraft.
