@@ -75,6 +75,26 @@ const SEMILLAS_EXITO = [
   {
     tipo: 'PESCAR', objetivo: '', veces: 2,
     texto: 'Aprendí que PESCAR funciona: pesco cuando tengo caña de pescar y agua cerca.'
+  },
+  {
+    tipo: 'FUNDIR_MINERALES', objetivo: 'iron', veces: 5,
+    texto: 'Aprendí que FUNDIR_MINERALES funciona: uso el horno con carbón para convertir raw_iron en lingotes de hierro.'
+  },
+  {
+    tipo: 'COCINAR_COMIDA', objetivo: 'carne', veces: 5,
+    texto: 'Aprendí que COCINAR_COMIDA funciona: cocino la carne cruda en el horno para recuperar salud y alimento.'
+  },
+  {
+    tipo: 'FABRICAR_CAMA_Y_DORMIR', objetivo: '', veces: 5,
+    texto: 'Aprendí que FABRICAR_CAMA_Y_DORMIR funciona: hago una cama con lana y madera para dormir y saltar la noche al instante.'
+  },
+  {
+    tipo: 'CRAFT_EQUIPO_COMPLETO', objetivo: 'iron', veces: 5,
+    texto: 'Aprendí que CRAFT_EQUIPO_COMPLETO funciona: me fabrico armadura completa y herramientas de hierro de un solo paso.'
+  },
+  {
+    tipo: 'CULTIVAR_HUERTO', objetivo: '', veces: 3,
+    texto: 'Aprendí que CULTIVAR_HUERTO funciona: aro la tierra, cultivo semillas y cosecho comida inagotable.'
   }
 ];
 

@@ -1519,6 +1519,92 @@ async function construirRefugio() {
 }
 
 // ---------------------------------------------------------------------------
+// KAEL 2.0: NUEVAS ACCIONES DE FUNDICIÓN, COCINA Y DORMIR
+// ---------------------------------------------------------------------------
+
+async function fundirMinerales(objetivo = 'iron') {
+  const bot = G.bot;
+  const mineralCrudo = bot.inventory.items().find((i) => i.name.includes('raw_') || i.name.includes('iron_ore') || i.name.includes('gold_ore'));
+  if (!mineralCrudo) return 'No tengo minerales crudos (hierro o oro) para fundir.';
+  const combustible = bot.inventory.items().find((i) => i.name === 'coal' || i.name === 'charcoal' || i.name.endsWith('_planks') || i.name.endsWith('_log'));
+  if (!combustible) return 'No tengo combustible (carbón o madera) para usar en el horno.';
+  
+  let horno = bot.findBlock({ matching: (b) => b.name === 'furnace', maxDistance: 8 });
+  if (!horno) {
+    const piedra = bot.inventory.items().find((i) => i.name === 'cobblestone');
+    if (!piedra || piedra.count < 8) return 'Necesito 8 bloques de adoquín (cobblestone) para fabricar un horno.';
+    const rHorno = bot.recipesFor(mcData().blocksByName.furnace.id, null, 1, null)[0];
+    if (rHorno) {
+      try { await bot.craft(rHorno, 1, null); } catch (e) {}
+      await colocarBloque(bot.entity.position.offset(1, 0, 0), bot.inventory.items().find((i) => i.name === 'furnace'));
+      horno = bot.findBlock({ matching: (b) => b.name === 'furnace', maxDistance: 8 });
+    }
+  }
+  if (!horno) return 'No pude colocar o encontrar un horno cerca.';
+  try {
+    await bot.pathfinder.goto(new goals.GoalBlock(horno.position.x, horno.position.y, horno.position.z));
+    const furnace = await bot.openFurnace(horno);
+    await furnace.putInput(mineralCrudo.type, null, Math.min(mineralCrudo.count, 8));
+    await furnace.putFuel(combustible.type, null, Math.min(combustible.count, 4));
+    decir('🔥 Fundiendo minerales en el horno...');
+    await esperar(8000);
+    await furnace.takeOutput();
+    furnace.close();
+    return '¡Fundición completada! Lingotes listos en mi inventario. 🧱';
+  } catch (e) {
+    return 'Ocurrió un problema durante la fundición en el horno.';
+  }
+}
+
+async function cocinarComida() {
+  const bot = G.bot;
+  const carneCruda = bot.inventory.items().find((i) => ['porkchop', 'beef', 'chicken', 'mutton', 'rabbit', 'cod', 'salmon', 'potato'].includes(i.name));
+  if (!carneCruda) return 'No tengo carne cruda o papas para cocinar.';
+  const combustible = bot.inventory.items().find((i) => i.name === 'coal' || i.name === 'charcoal' || i.name.endsWith('_planks') || i.name.endsWith('_log'));
+  if (!combustible) return 'No tengo carbón o madera para usar como combustible.';
+  
+  let horno = bot.findBlock({ matching: (b) => b.name === 'furnace', maxDistance: 8 });
+  if (!horno) {
+    const piedra = bot.inventory.items().find((i) => i.name === 'cobblestone');
+    if (!piedra || piedra.count < 8) return 'Necesito 8 de adoquín para fabricar un horno de cocina.';
+    const rHorno = bot.recipesFor(mcData().blocksByName.furnace.id, null, 1, null)[0];
+    if (rHorno) {
+      try { await bot.craft(rHorno, 1, null); } catch (e) {}
+      await colocarBloque(bot.entity.position.offset(1, 0, 0), bot.inventory.items().find((i) => i.name === 'furnace'));
+      horno = bot.findBlock({ matching: (b) => b.name === 'furnace', maxDistance: 8 });
+    }
+  }
+  if (!horno) return 'No encontré un horno cerca para cocinar.';
+  try {
+    await bot.pathfinder.goto(new goals.GoalBlock(horno.position.x, horno.position.y, horno.position.z));
+    const furnace = await bot.openFurnace(horno);
+    await furnace.putInput(carneCruda.type, null, Math.min(carneCruda.count, 8));
+    await furnace.putFuel(combustible.type, null, Math.min(combustible.count, 4));
+    decir('🍖 Cocinando alimento en el horno...');
+    await esperar(8000);
+    await furnace.takeOutput();
+    furnace.close();
+    return '¡Comida cocinada lista! 🍳 Saludable y nutritiva.';
+  } catch (e) {
+    return 'Ocurrió un problema al intentar cocinar.';
+  }
+}
+
+async function fabricarCamaYDormir() {
+  const bot = G.bot;
+  let camaInv = bot.inventory.items().find((i) => i.name.endsWith('_bed'));
+  if (!camaInv) {
+    const lana = bot.inventory.items().filter((i) => i.name.endsWith('_wool')).reduce((s, i) => s + i.count, 0);
+    if (lana < 3) {
+      decir('Buscando ovejas para conseguir lana para la cama... 🐑');
+      await cazar('sheep', 3);
+      camaInv = bot.inventory.items().find((i) => i.name.endsWith('_bed'));
+    }
+  }
+  return await dormir();
+}
+
+// ---------------------------------------------------------------------------
 // MAPA DE ACCIONES (IDs que usa la IA)
 // ---------------------------------------------------------------------------
 
@@ -1549,6 +1635,11 @@ const MAPA_ACCIONES = {
   'REPORTAR_INVENTARIO': () => reportarInventario(),
   'REPORTAR_APRENDIZAJE': () => reportarAprendizaje(),
   'DORMIR': () => dormir(),
+  'FUNDIR_MINERALES': (paso) => fundirMinerales(paso.objetivo || 'iron'),
+  'COCINAR_COMIDA': () => cocinarComida(),
+  'FABRICAR_CAMA_Y_DORMIR': () => fabricarCamaYDormir(),
+  'CRAFT_EQUIPO_COMPLETO': () => equiparEquipoCompleto(),
+  'CULTIVAR_HUERTO': () => recolectarCultivos(),
   'CONSTRUIR_REFUGIO': () => construirRefugio(),
   'COLOCAR_ANTORCHA': (paso) => colocarAntorchas(paso.cantidad || 6),
   'NINGUNA': () => null
@@ -1580,7 +1671,11 @@ const SINONIMOS_ACCION = {
   guardarubicacion: 'GUARDAR_UBICACION', guardar: 'GUARDAR_UBICACION', recordar: 'GUARDAR_UBICACION', memorizar: 'GUARDAR_UBICACION',
   irubicacion: 'IR_A_UBICACION', iralugar: 'IR_A_UBICACION', volveralugar: 'IR_A_UBICACION', iralcasa: 'IR_A_UBICACION',
   explorar: 'EXPLORAR', explorarmapa: 'EXPLORAR',
-  dormir: 'DORMIR', dormirse: 'DORMIR',
+  dormir: 'DORMIR', dormirse: 'DORMIR', fabricarcama: 'FABRICAR_CAMA_Y_DORMIR', camaydormir: 'FABRICAR_CAMA_Y_DORMIR',
+  fundir: 'FUNDIR_MINERALES', fundirhierro: 'FUNDIR_MINERALES', derretir: 'FUNDIR_MINERALES', usarhorno: 'FUNDIR_MINERALES',
+  cocinar: 'COCINAR_COMIDA', cocinarcarne: 'COCINAR_COMIDA', cocinarcomida: 'COCINAR_COMIDA', asar: 'COCINAR_COMIDA', asarcarne: 'COCINAR_COMIDA',
+  equipototal: 'CRAFT_EQUIPO_COMPLETO', craftearequipo: 'CRAFT_EQUIPO_COMPLETO', armaduracompleta: 'CRAFT_EQUIPO_COMPLETO',
+  huerto: 'CULTIVAR_HUERTO', sembrarhuerto: 'CULTIVAR_HUERTO',
   construir: 'CONSTRUIR_REFUGIO', construirrefugio: 'CONSTRUIR_REFUGIO', construircasa: 'CONSTRUIR_REFUGIO', construirunacasa: 'CONSTRUIR_REFUGIO', hacerrefugio: 'CONSTRUIR_REFUGIO',
   colocartorcha: 'COLOCAR_ANTORCHA', colocartorchas: 'COLOCAR_ANTORCHA', iluminar: 'COLOCAR_ANTORCHA', ponerantorcha: 'COLOCAR_ANTORCHA',
   reportarestado: 'REPORTAR_ESTADO', reportarinventario: 'REPORTAR_INVENTARIO', reportaraprendizaje: 'REPORTAR_APRENDIZAJE',

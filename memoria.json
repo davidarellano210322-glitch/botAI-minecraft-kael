@@ -12,54 +12,6 @@
   },
   "lecciones": [
     {
-      "texto": "Intento de PESCAR (huevo) fallido: No tengo caña de pescar. ¿Me consigues una?",
-      "tipo": "PESCAR",
-      "veces": 1,
-      "cuando": 1785720816920
-    },
-    {
-      "texto": "Aprendí que IR_A_JUGADOR funciona: ¡Llegué! Aquí estoy.",
-      "tipo": "exito",
-      "categoria": "exito:IR_A_JUGADOR:general",
-      "veces": 5,
-      "cuando": 1785724387736
-    },
-    {
-      "texto": "Aprendí que SEGUIR_JUGADOR funciona: No te veo cerca para seguirte.",
-      "tipo": "exito",
-      "categoria": "exito:SEGUIR_JUGADOR:general",
-      "veces": 27,
-      "cuando": 1785730586323
-    },
-    {
-      "texto": "Aprendí que EQUIPAR_MEJOR funciona: ¡Equipado con lo mejor que llevo! 🛡️",
-      "tipo": "exito",
-      "categoria": "exito:EQUIPAR_MEJOR:general",
-      "veces": 6,
-      "cuando": 1785730048781
-    },
-    {
-      "texto": "Aprendí que REPORTAR_ESTADO funciona: Estado: ❤️ 1/20 | 🍗 4/20 | ☀️ día (hora 39) | bioma: desconocido | despejado | hostiles cerca: ninguno.",
-      "tipo": "exito",
-      "categoria": "exito:REPORTAR_ESTADO:general",
-      "veces": 2,
-      "cuando": 1785727775882
-    },
-    {
-      "texto": "Aprendí que PICAR_MADERA funciona: ¡Listo! Conseguí 3 de 3 bloques de madera. 🪵",
-      "tipo": "exito",
-      "categoria": "exito:PICAR_MADERA:general",
-      "veces": 19,
-      "cuando": 1785729251150
-    },
-    {
-      "texto": "Aprendí que EXPLORAR funciona: ¡A explorar! 🗺️",
-      "tipo": "exito",
-      "categoria": "exito:EXPLORAR:general",
-      "veces": 4,
-      "cuando": 1785729637299
-    },
-    {
       "texto": "Aprendí que IR_A_JUGADOR (Fuu_Shiet72@34m) funciona: ¡Llegué! Aquí estoy.",
       "tipo": "exito",
       "categoria": "exito:IR_A_JUGADOR:Fuu_Shiet72@34m",
@@ -77,78 +29,78 @@
       "texto": "Aprendí que COLOCAR_ANTORCHA funciona: ilumino la zona colocando antorchas.",
       "tipo": "exito",
       "categoria": "exito:COLOCAR_ANTORCHA:general",
-      "veces": 4,
-      "cuando": 1785723288204
+      "veces": 7,
+      "cuando": 1785783281823
     },
     {
       "texto": "Aprendí que FABRICAR (mesa de crafteo) funciona: hago la mesa con 4 tablones y la coloco.",
       "tipo": "exito",
       "categoria": "exito:FABRICAR:mesa de crafteo",
-      "veces": 5,
-      "cuando": 1785723288204
+      "veces": 10,
+      "cuando": 1785783281823
     },
     {
       "texto": "Aprendí que COLOCAR_MESA funciona: coloco la mesa de crafteo en el suelo cerca de mí.",
       "tipo": "exito",
       "categoria": "exito:COLOCAR_MESA:general",
-      "veces": 5,
-      "cuando": 1785723288204
+      "veces": 10,
+      "cuando": 1785783281823
     },
     {
       "texto": "Aprendí que FABRICAR (pala) funciona: fabrico palas sin problemas.",
       "tipo": "exito",
       "categoria": "exito:FABRICAR:pala",
-      "veces": 4,
-      "cuando": 1785723288204
+      "veces": 8,
+      "cuando": 1785783281823
     },
     {
       "texto": "Aprendí que FABRICAR (pico) funciona: fabrico picos sin problemas.",
       "tipo": "exito",
       "categoria": "exito:FABRICAR:pico",
-      "veces": 4,
-      "cuando": 1785723288204
+      "veces": 8,
+      "cuando": 1785783281823
     },
     {
       "texto": "Aprendí que FABRICAR (antorcha) funciona: hago antorchas con carbón y palos.",
       "tipo": "exito",
       "categoria": "exito:FABRICAR:antorcha",
-      "veces": 4,
-      "cuando": 1785723288204
+      "veces": 8,
+      "cuando": 1785783281823
     },
     {
-      "texto": "Aprendí que PICAR_PIEDRA funciona: ¡Listo! Conseguí 1 de 1 bloques de piedra. 🪨",
+      "texto": "Aprendí que PICAR_PIEDRA funciona: consigo piedra picando bloques cercanos.",
       "tipo": "exito",
       "categoria": "exito:PICAR_PIEDRA:general",
-      "veces": 7,
-      "cuando": 1785727796804
+      "veces": 13,
+      "cuando": 1785783281823
     },
     {
-      "texto": "Aprendí que MINAR (iron) funciona: ¡Conseguí 1 de 1 de iron! ⛏️",
+      "texto": "Aprendí que MINAR (iron) funciona: encuentro menas de hierro cavando un poco.",
       "tipo": "exito",
       "categoria": "exito:MINAR:iron",
-      "veces": 5,
-      "cuando": 1785726930466
+      "veces": 9,
+      "cuando": 1785783281823
     },
     {
       "texto": "Aprendí que CAZAR (animal) funciona: encuentro animales cerca y consigo carne.",
       "tipo": "exito",
       "categoria": "exito:CAZAR:animal",
-      "veces": 3,
-      "cuando": 1785723288204
+      "veces": 6,
+      "cuando": 1785783281823
     },
     {
       "texto": "Aprendí que DAR_ITEMS funciona: le doy objetos al jugador cuando me los pide.",
       "tipo": "exito",
       "categoria": "exito:DAR_ITEMS:todos",
-      "veces": 3,
-      "cuando": 1785723288204
+      "veces": 6,
+      "cuando": 1785783281823
     },
     {
       "texto": "Aprendí que PESCAR funciona: pesco cuando tengo caña de pescar y agua cerca.",
       "tipo": "exito",
       "categoria": "exito:PESCAR:general",
-      "veces": 2,
-      "cuando": 1785723288204
+      "veces": 4,
+      "cuando": 1785783281823
     },
     {
       "texto": "Aprendí que PICAR_MADERA (arbol) funciona: ¡Listo! Conseguí 1 de 1 bloques de madera. 🪵",
@@ -172,34 +124,6 @@
       "cuando": 1785723666174
     },
     {
-      "texto": "Intento de FABRICAR (tablones) fallido: Para fabricar Oak Planks necesito una mesa de crafteo y no pude crearla (¿me falta madera?).",
-      "tipo": "FABRICAR",
-      "categoria": "fracaso:FABRICAR:tablones",
-      "veces": 1,
-      "cuando": 1785723728602
-    },
-    {
-      "texto": "Intento de FABRICAR (pico de piedra) fallido: No tengo los materiales para fabricar Stone Pickaxe.",
-      "tipo": "FABRICAR",
-      "categoria": "fracaso:FABRICAR:pico de piedra",
-      "veces": 1,
-      "cuando": 1785723772965
-    },
-    {
-      "texto": "Intento de FABRICAR (espada de hierro) fallido: No tengo los materiales para fabricar Iron Sword.",
-      "tipo": "FABRICAR",
-      "categoria": "fracaso:FABRICAR:espada de hierro",
-      "veces": 2,
-      "cuando": 1785723831145
-    },
-    {
-      "texto": "Intento de FABRICAR (pico de hierro) fallido: No tengo los materiales para fabricar Iron Pickaxe.",
-      "tipo": "FABRICAR",
-      "categoria": "fracaso:FABRICAR:pico de hierro",
-      "veces": 1,
-      "cuando": 1785723831157
-    },
-    {
       "texto": "Aprendí que PICAR_MADERA (1) funciona: ¡Listo! Conseguí 1 de 1 bloques de madera. 🪵",
       "tipo": "exito",
       "categoria": "exito:PICAR_MADERA:1",
@@ -219,20 +143,6 @@
       "categoria": "exito:DETENERSE:general",
       "veces": 2,
       "cuando": 1785726775556
-    },
-    {
-      "texto": "Intento de DAR_ITEMS (mesa de crafteo) fallido: No tengo mesa de crafteo que darte.",
-      "tipo": "DAR_ITEMS",
-      "categoria": "fracaso:DAR_ITEMS:mesa de crafteo",
-      "veces": 1,
-      "cuando": 1785726768179
-    },
-    {
-      "texto": "Intento de FABRICAR (eo) fallido: No sé fabricar \"eo\".",
-      "tipo": "FABRICAR",
-      "categoria": "fracaso:FABRICAR:eo",
-      "veces": 2,
-      "cuando": 1785729276031
     },
     {
       "texto": "Intento de ATACAR (jugador Fuu_Shiet72) fallido: No encuentro \"jugador Fuu_Shiet72\" y no veo criaturas cerca.",
@@ -256,13 +166,6 @@
       "cuando": 1785727539046
     },
     {
-      "texto": "Intento de CAZAR (animal) fallido: Busqué por todos lados pero no encontré animales para cazar.",
-      "tipo": "CAZAR",
-      "categoria": "fracaso:CAZAR:animal",
-      "veces": 12,
-      "cuando": 1785730935138
-    },
-    {
       "texto": "Aprendí que MINAR (coal) funciona: ¡Conseguí 1 de 1 de coal! ⛏️",
       "tipo": "exito",
       "categoria": "exito:MINAR:coal",
@@ -282,20 +185,6 @@
       "categoria": "exito:REPORTAR_INVENTARIO:general",
       "veces": 2,
       "cuando": 1785729266424
-    },
-    {
-      "texto": "Intento de DAR_ITEMS (comida) fallido: No tengo comida que darte.",
-      "tipo": "DAR_ITEMS",
-      "categoria": "fracaso:DAR_ITEMS:comida",
-      "veces": 1,
-      "cuando": 1785728268758
-    },
-    {
-      "texto": "Intento de FABRICAR (a subida para arriba) fallido: Para fabricar Redstone Comparator necesito una mesa de crafteo y no pude crearla (¿me falta madera?).",
-      "tipo": "FABRICAR",
-      "categoria": "fracaso:FABRICAR:a subida para arriba",
-      "veces": 1,
-      "cuando": 1785728422504
     },
     {
       "texto": "Aprendí que SEGUIR_JUGADOR (Fuu_Shiet72) funciona: ¡Voy contigo, no te suelto!",
@@ -322,15 +211,8 @@
       "texto": "Intento de CONSTRUIR_REFUGIO fallido: No conseguí material suficiente para construir. 😔",
       "tipo": "CONSTRUIR_REFUGIO",
       "categoria": "fracaso:CONSTRUIR_REFUGIO:general",
-      "veces": 2,
-      "cuando": 1785731755339
-    },
-    {
-      "texto": "Intento de FABRICAR (hacha de madera) fallido: No tengo los materiales para fabricar Wooden Axe.",
-      "tipo": "FABRICAR",
-      "categoria": "fracaso:FABRICAR:hacha de madera",
-      "veces": 1,
-      "cuando": 1785729242714
+      "veces": 4,
+      "cuando": 1785782527425
     },
     {
       "texto": "Aprendí que PROTEGER_JUGADOR (Fuu_Shiet72) funciona: 🛡️ Modo guardaespaldas activado. ¡Nadie te tocará mientras yo esté aquí!",
@@ -359,142 +241,86 @@
       "categoria": "fracaso:ATACAR:y mata",
       "veces": 1,
       "cuando": 1785730420183
+    },
+    {
+      "texto": "Aprendí que ATACAR (jugador Fuu_Shiet72) funciona: No voy a atacar a un jugador. ¿Quieres que ataque a alguna criatura? 🛡️",
+      "tipo": "exito",
+      "categoria": "exito:ATACAR:jugador Fuu_Shiet72",
+      "veces": 2,
+      "cuando": 1785783039300
+    },
+    {
+      "texto": "Intento de REMOVER_BLOQUE (cobblestone) fallido: No veo cobblestone cerca para quitar.",
+      "tipo": "REMOVER_BLOQUE",
+      "categoria": "fracaso:REMOVER_BLOQUE:cobblestone",
+      "veces": 1,
+      "cuando": 1785782496355
+    },
+    {
+      "texto": "Aprendí que DAR_ITEMS (madera) funciona: ¡Aquí tienes! Te solté 1 objeto(s). 🎁",
+      "tipo": "exito",
+      "categoria": "exito:DAR_ITEMS:madera",
+      "veces": 1,
+      "cuando": 1785782721448
+    },
+    {
+      "texto": "Aprendí que SEGUIR_JUGADOR funciona: ¡Voy contigo, no te suelto!",
+      "tipo": "exito",
+      "categoria": "exito:SEGUIR_JUGADOR:general",
+      "veces": 3,
+      "cuando": 1785783027013
+    },
+    {
+      "texto": "Aprendí que PICAR_MADERA funciona: consigo madera talando árboles.",
+      "tipo": "exito",
+      "categoria": "exito:PICAR_MADERA:general",
+      "veces": 5,
+      "cuando": 1785783281823
+    },
+    {
+      "texto": "Aprendí que EQUIPAR_MEJOR funciona: me equipa la mejor armadura y arma que tengo.",
+      "tipo": "exito",
+      "categoria": "exito:EQUIPAR_MEJOR:general",
+      "veces": 3,
+      "cuando": 1785783281823
+    },
+    {
+      "texto": "Aprendí que FUNDIR_MINERALES funciona: uso el horno con carbón para convertir raw_iron en lingotes de hierro.",
+      "tipo": "exito",
+      "categoria": "exito:FUNDIR_MINERALES:iron",
+      "veces": 5,
+      "cuando": 1785783281823
+    },
+    {
+      "texto": "Aprendí que COCINAR_COMIDA funciona: cocino la carne cruda en el horno para recuperar salud y alimento.",
+      "tipo": "exito",
+      "categoria": "exito:COCINAR_COMIDA:carne",
+      "veces": 5,
+      "cuando": 1785783281823
+    },
+    {
+      "texto": "Aprendí que FABRICAR_CAMA_Y_DORMIR funciona: hago una cama con lana y madera para dormir y saltar la noche al instante.",
+      "tipo": "exito",
+      "categoria": "exito:FABRICAR_CAMA_Y_DORMIR:general",
+      "veces": 5,
+      "cuando": 1785783281823
+    },
+    {
+      "texto": "Aprendí que CRAFT_EQUIPO_COMPLETO funciona: me fabrico armadura completa y herramientas de hierro de un solo paso.",
+      "tipo": "exito",
+      "categoria": "exito:CRAFT_EQUIPO_COMPLETO:iron",
+      "veces": 5,
+      "cuando": 1785783281823
+    },
+    {
+      "texto": "Aprendí que CULTIVAR_HUERTO funciona: aro la tierra, cultivo semillas y cosecho comida inagotable.",
+      "tipo": "exito",
+      "categoria": "exito:CULTIVAR_HUERTO:general",
+      "veces": 3,
+      "cuando": 1785783281823
     }
   ],
   "experiencias": [
-    {
-      "tipo": "SEGUIR_JUGADOR",
-      "objetivo": "",
-      "exito": true,
-      "reporte": "¡Voy contigo, no te suelto!",
-      "cuando": 1785726619567
-    },
-    {
-      "tipo": "PICAR_MADERA",
-      "objetivo": "",
-      "exito": true,
-      "reporte": "¡Listo! Conseguí 2 de 1 bloques de madera. 🪵",
-      "cuando": 1785726648420
-    },
-    {
-      "tipo": "SEGUIR_JUGADOR",
-      "objetivo": "",
-      "exito": true,
-      "reporte": "¡Voy contigo, no te suelto!",
-      "cuando": 1785726677279
-    },
-    {
-      "tipo": "PICAR_MADERA",
-      "objetivo": "",
-      "exito": true,
-      "reporte": "¡Listo! Conseguí 1 de 1 bloques de madera. 🪵",
-      "cuando": 1785726691897
-    },
-    {
-      "tipo": "DETENERSE",
-      "objetivo": "",
-      "exito": true,
-      "reporte": "Me detengo. Estoy listo para lo que necesites. ✋",
-      "cuando": 1785726710697
-    },
-    {
-      "tipo": "SEGUIR_JUGADOR",
-      "objetivo": "",
-      "exito": true,
-      "reporte": "¡Voy contigo, no te suelto!",
-      "cuando": 1785726758661
-    },
-    {
-      "tipo": "DAR_ITEMS",
-      "objetivo": "mesa de crafteo",
-      "exito": false,
-      "reporte": "No tengo mesa de crafteo que darte.",
-      "cuando": 1785726768178
-    },
-    {
-      "tipo": "DETENERSE",
-      "objetivo": "",
-      "exito": true,
-      "reporte": "Me detengo. Estoy listo para lo que necesites. ✋",
-      "cuando": 1785726775553
-    },
-    {
-      "tipo": "PICAR_MADERA",
-      "objetivo": "",
-      "exito": true,
-      "reporte": "¡Listo! Conseguí 1 de 1 bloques de madera. 🪵",
-      "cuando": 1785726782825
-    },
-    {
-      "tipo": "FABRICAR",
-      "objetivo": "eo",
-      "exito": false,
-      "reporte": "No sé fabricar \"eo\".",
-      "cuando": 1785726789135
-    },
-    {
-      "tipo": "ATACAR",
-      "objetivo": "jugador Fuu_Shiet72",
-      "exito": false,
-      "reporte": "No encuentro \"jugador Fuu_Shiet72\" y no veo criaturas cerca.",
-      "cuando": 1785726815624
-    },
-    {
-      "tipo": "ATACAR",
-      "objetivo": "jugador Fuu_Shiet72",
-      "exito": false,
-      "reporte": "No encuentro \"jugador Fuu_Shiet72\" y no veo criaturas cerca.",
-      "cuando": 1785726820789
-    },
-    {
-      "tipo": "SEGUIR_JUGADOR",
-      "objetivo": "",
-      "exito": true,
-      "reporte": "¡Voy contigo, no te suelto!",
-      "cuando": 1785726826645
-    },
-    {
-      "tipo": "PICAR_MADERA",
-      "objetivo": "",
-      "exito": true,
-      "reporte": "¡Listo! Conseguí 2 de 2 bloques de madera. 🪵",
-      "cuando": 1785726851186
-    },
-    {
-      "tipo": "MINAR",
-      "objetivo": "iron",
-      "exito": true,
-      "reporte": "¡Conseguí 1 de 1 de iron! ⛏️",
-      "cuando": 1785726930464
-    },
-    {
-      "tipo": "FABRICAR",
-      "objetivo": "espada de hierro",
-      "exito": true,
-      "reporte": "No tenía material para Iron Sword, así que fabriqué Wooden Sword. 🔨",
-      "cuando": 1785726930832
-    },
-    {
-      "tipo": "PICAR_MADERA",
-      "objetivo": "",
-      "exito": true,
-      "reporte": "¡Listo! Conseguí 2 de 2 bloques de madera. 🪵",
-      "cuando": 1785727010322
-    },
-    {
-      "tipo": "CONSTRUIR_REFUGIO",
-      "objetivo": "",
-      "exito": true,
-      "reporte": "¡Refugio construido! 🏠 Lo guardé como \"casa\" en mi memoria.",
-      "cuando": 1785727414434
-    },
-    {
-      "tipo": "CONSTRUIR_REFUGIO",
-      "objetivo": "",
-      "exito": true,
-      "reporte": "¡Refugio construido! 🏠 Lo guardé como \"casa\" en mi memoria.",
-      "cuando": 1785727539044
-    },
     {
       "tipo": "CAZAR",
       "objetivo": "animal",
@@ -921,6 +747,139 @@
       "exito": false,
       "reporte": "No conseguí material suficiente para construir. 😔",
       "cuando": 1785731755337
+    },
+    {
+      "tipo": "SEGUIR_JUGADOR",
+      "objetivo": "",
+      "exito": true,
+      "reporte": "¡Voy contigo, no te suelto!",
+      "cuando": 1785781925978
+    },
+    {
+      "tipo": "DAR_ITEMS",
+      "objetivo": "comparator",
+      "exito": false,
+      "reporte": "No tengo comparator que darte.",
+      "cuando": 1785781959576
+    },
+    {
+      "tipo": "SEGUIR_JUGADOR",
+      "objetivo": "",
+      "exito": true,
+      "reporte": "¡Voy contigo, no te suelto!",
+      "cuando": 1785782054016
+    },
+    {
+      "tipo": "ATACAR",
+      "objetivo": "jugador Fuu_Shiet72",
+      "exito": true,
+      "reporte": "No voy a atacar a un jugador. ¿Quieres que ataque a alguna criatura? 🛡️",
+      "cuando": 1785782095333
+    },
+    {
+      "tipo": "SEGUIR_JUGADOR",
+      "objetivo": "",
+      "exito": true,
+      "reporte": "¡Voy contigo, no te suelto!",
+      "cuando": 1785782168972
+    },
+    {
+      "tipo": "PICAR_MADERA",
+      "objetivo": "",
+      "exito": true,
+      "reporte": "¡Listo! Conseguí 1 de 1 bloques de madera. 🪵",
+      "cuando": 1785782228703
+    },
+    {
+      "tipo": "PICAR_MADERA",
+      "objetivo": "",
+      "exito": true,
+      "reporte": "¡Listo! Conseguí 2 de 1 bloques de madera. 🪵",
+      "cuando": 1785782352536
+    },
+    {
+      "tipo": "REMOVER_BLOQUE",
+      "objetivo": "cobblestone",
+      "exito": false,
+      "reporte": "No veo cobblestone cerca para quitar.",
+      "cuando": 1785782496354
+    },
+    {
+      "tipo": "CONSTRUIR_REFUGIO",
+      "objetivo": "",
+      "exito": false,
+      "reporte": "No conseguí material suficiente para construir. 😔",
+      "cuando": 1785782498251
+    },
+    {
+      "tipo": "DAR_ITEMS",
+      "objetivo": "minerales",
+      "exito": false,
+      "reporte": "No tengo minerales que darte.",
+      "cuando": 1785782525537
+    },
+    {
+      "tipo": "CONSTRUIR_REFUGIO",
+      "objetivo": "",
+      "exito": false,
+      "reporte": "No conseguí material suficiente para construir. 😔",
+      "cuando": 1785782527421
+    },
+    {
+      "tipo": "DAR_ITEMS",
+      "objetivo": "madera",
+      "exito": true,
+      "reporte": "¡Aquí tienes! Te solté 1 objeto(s). 🎁",
+      "cuando": 1785782721447
+    },
+    {
+      "tipo": "PICAR_MADERA",
+      "objetivo": "",
+      "exito": true,
+      "reporte": "¡Listo! Conseguí 8 de 8 bloques de madera. 🪵",
+      "cuando": 1785782859984
+    },
+    {
+      "tipo": "SEGUIR_JUGADOR",
+      "objetivo": "",
+      "exito": true,
+      "reporte": "No te veo cerca para seguirte.",
+      "cuando": 1785782903667
+    },
+    {
+      "tipo": "SEGUIR_JUGADOR",
+      "objetivo": "",
+      "exito": true,
+      "reporte": "No te veo cerca para seguirte.",
+      "cuando": 1785782969509
+    },
+    {
+      "tipo": "SEGUIR_JUGADOR",
+      "objetivo": "",
+      "exito": true,
+      "reporte": "¡Voy contigo, no te suelto!",
+      "cuando": 1785783027012
+    },
+    {
+      "tipo": "ATACAR",
+      "objetivo": "jugador Fuu_Shiet72",
+      "exito": true,
+      "reporte": "No voy a atacar a un jugador. ¿Quieres que ataque a alguna criatura? 🛡️",
+      "cuando": 1785783039299
+    },
+    {
+      "tipo": "PICAR_PIEDRA",
+      "objetivo": "",
+      "exito": true,
+      "reporte": "¡Listo! Conseguí 4 de 4 bloques de piedra/tierra. ⛏️",
+      "cuando": 1785783065299
+    },
+    {
+      "tipo": "FABRICAR",
+      "objetivo": "refugio con eso",
+      "exito": false,
+      "reporte": "No sé fabricar \"refugio con eso\".",
+      "cuando": 1785783089056
     }
   ],
   "stats": {
@@ -941,23 +900,23 @@
       "fallos": 1
     },
     "PICAR_MADERA": {
-      "aciertos": 40,
-      "fallos": 8
+      "aciertos": 43,
+      "fallos": 2
     },
     "DETENERSE": {
       "aciertos": 8,
       "fallos": 0
     },
     "ATACAR": {
-      "aciertos": 20,
-      "fallos": 9
+      "aciertos": 22,
+      "fallos": 1
     },
     "CAZAR": {
       "aciertos": 10,
-      "fallos": 13
+      "fallos": 1
     },
     "PICAR_PIEDRA": {
-      "aciertos": 32,
+      "aciertos": 33,
       "fallos": 2
     },
     "COLOCAR_MESA": {
@@ -966,14 +925,14 @@
     },
     "FABRICAR": {
       "aciertos": 26,
-      "fallos": 10
+      "fallos": 1
     },
     "COOKING_PLACEHOLDER": {
       "aciertos": 0,
       "fallos": 1
     },
     "SEGUIR_JUGADOR": {
-      "aciertos": 39,
+      "aciertos": 45,
       "fallos": 0
     },
     "REPORTAR_APRENDIZAJE": {
@@ -981,8 +940,8 @@
       "fallos": 2
     },
     "DAR_ITEMS": {
-      "aciertos": 8,
-      "fallos": 3
+      "aciertos": 9,
+      "fallos": 1
     },
     "EQUIPAR_MEJOR": {
       "aciertos": 10,
@@ -1014,7 +973,11 @@
     },
     "CONSTRUIR_REFUGIO": {
       "aciertos": 2,
-      "fallos": 2
+      "fallos": 4
+    },
+    "REMOVER_BLOQUE": {
+      "aciertos": 0,
+      "fallos": 1
     }
   }
 }

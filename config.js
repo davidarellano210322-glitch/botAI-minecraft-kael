@@ -6,7 +6,7 @@ module.exports = {
   KAGGLE_URL: "https://smilingly-granny-womb.ngrok-free.dev/v1",
 
   // Puerto que te da Minecraft cuando le das a "Abrir en LAN"
-  PUERTO_LAN: 64546,
+  PUERTO_LAN: 61514,
 
   // Nombre del bot dentro del juego
   BOT_NAME: "Kael_AI",

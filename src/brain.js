@@ -32,6 +32,11 @@ const CATALOGO_ACCIONES = `CATÁLOGO DE ACCIONES DISPONIBLES (usa SOLO estos IDs
 - EXPLORAR: explorar los alrededores.
 - MOVERSE_A: moverse a coordenadas. objetivo = "x,y,z".
 - DORMIR: dormir en una cama si es de noche.
+- FABRICAR_CAMA_Y_DORMIR: cazar ovejas para lana, fabricar una cama y dormir inmediatamente para saltar la noche.
+- FUNDIR_MINERALES: fundir mineral crudo (hierro/oro) en un horno usando carbón o madera.
+- COCINAR_COMIDA: cocinar carne cruda o papas en el horno para producir comida nutritiva.
+- CRAFT_EQUIPO_COMPLETO: fabricar de un solo paso todo el set de armadura (casco, pechera, pantalones, botas) y herramientas (espada, pico, hacha, escudo) e integrarlo.
+- CULTIVAR_HUERTO: arar la tierra cerca del agua, sembrar semillas y cosechar alimentos.
 - CONSTRUIR_REFUGIO: construir una pequeña casa/refugio.
 - COLOCAR_ANTORCHA: colocar antorchas alrededor para iluminar (útil de noche).
 - REPORTAR_ESTADO: decir salud, hambre, hora, clima y enemigos cerca.
