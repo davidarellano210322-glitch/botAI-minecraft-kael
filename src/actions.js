@@ -622,6 +622,9 @@ async function explorar() {
 
 async function picarMadera(cantidad = 4) {
   const bot = G.bot;
+  if (esDeNoche(bot)) {
+    return 'Es de noche y hay monstruos afuera. Me quedo a tu lado protegiéndote hasta que amanezca. 🌙⚔️';
+  }
   G.currentGoal = 'PICAR_MADERA';
   await asegurarHerramienta('axe');
   const metaCantidad = (cantidad && cantidad > 1) ? cantidad : 4;

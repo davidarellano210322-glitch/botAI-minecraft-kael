@@ -544,7 +544,9 @@ function esOrdenDeDetener(msg) {
   return (
     msg.includes('detente') || msg.includes('detén') || msg.includes('quieto') ||
     msg.includes('stop') || msg.includes('deja de') || msg.includes('parate') ||
-    msg.includes('párate') || msg.includes('paren') ||
+    msg.includes('párate') || msg.includes('paren') || msg.includes('no vayas') ||
+    msg.includes('no te vayas') || msg.includes('hazme caso') || msg.includes('quedate') ||
+    msg.includes('quédate') || msg.includes('espera') || msg.includes('es de noche') ||
     /^para\b(?!\s+mi\b|\s+mí\b)/.test(msg)
   );
 }
@@ -563,8 +565,10 @@ async function resolverOrdenRapida(username, message) {
   const entrega = ['trae', 'tráe', 'tráeme', 'traeme', 'arrója', 'arroja', 'dame', 'dáme', 'entrega', 'suelta', 'consigue', 'quiero', 'necesito'].some((p) => msg.includes(p));
 
   if (esOrdenDeDetener(msg)) {
-    decir('Me detengo inmediatamente. ✋');
     acciones.detener();
+    decir('¡Entendido! Me detengo inmediatamente y me quedo a tu lado. ✋🛡️');
+    await acciones.equiparEquipoCompleto();
+    await acciones.irAJugador(username);
     return true;
   }
 
