@@ -108,7 +108,10 @@ function conectar() {
       if (!ok) logger.info('SISTEMA', 'Kael seguirá funcionando con reflejos básicos hasta que el cerebro responda.');
     });
 
-    programarIntervalos();
+    if (!G.intervalosIniciados) {
+      G.intervalosIniciados = true;
+      programarIntervalos();
+    }
     ultimaPractica = Date.now();
     ultimoMensajeJugador = Date.now();
     console.log('🧠 [APRENDIZAJE] Kael aprende de cada acción, de tus regaños y practica para mejorar.');
@@ -519,6 +522,7 @@ async function procesarConCerebro(username, message) {
       return false;
     }
     avisoCerebroDado = false;
+    if (resultado.pensamiento) logger.info('IA', `🧠 [PENSAMIENTO IA]: "${resultado.pensamiento}"`);
     logger.info('IA', `✅ Respuesta del cerebro: mensaje="${resultado.mensaje || '—'}" acciones=${JSON.stringify(resultado.acciones || [])}`);
     logger.logJSON('ia_respuesta', { jugador: username, mensaje: message, mensaje_ia: resultado.mensaje, acciones: resultado.acciones || [], pensamiento: resultado.pensamiento });
     if (G.detenido) return true;
