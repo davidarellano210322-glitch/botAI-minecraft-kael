@@ -1543,7 +1543,7 @@ const MAPA_ACCIONES = {
 const SINONIMOS_ACCION = {
   picarmadera: 'PICAR_MADERA', picararbol: 'PICAR_MADERA', picararboles: 'PICAR_MADERA',
   talar: 'PICAR_MADERA', cortarmadera: 'PICAR_MADERA', conseguirleña: 'PICAR_MADERA',
-  picarpiedra: 'PICAR_PIEDRA', picar: 'PICAR_PIEDRA', piedra: 'PICAR_PIEDRA',
+  picarpiedra: 'PICAR_PIEDRA', picar: 'PICAR_PIEDRA', piedra: 'PICAR_PIEDRA', picartierra: 'PICAR_PIEDRA', tierra: 'PICAR_PIEDRA',
   minar: 'MINAR', minamena: 'MINAR', mena: 'MINAR', minas: 'MINAR', mine: 'MINAR', excavar: 'MINAR', cavar: 'MINAR',
   cazaanimal: 'CAZAR', cazaranimal: 'CAZAR', cazarpresa: 'CAZAR',
   pescar: 'PESCAR', pesca: 'PESCAR',

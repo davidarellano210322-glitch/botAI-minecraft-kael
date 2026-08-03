@@ -737,7 +737,7 @@ async function resolverOrdenRapida(username, message) {
     return true;
   }
 
-  if (msg.includes('piedra') || msg.includes('adoquin') || msg.includes('adoquín') || msg.includes('pica un bloque')) {
+  if (msg.includes('piedra') || msg.includes('tierra') || msg.includes('adoquin') || msg.includes('adoquín') || msg.includes('pica un bloque') || msg.includes('pica la tierra') || msg.includes('picar tierra')) {
     await ejecutarUna(username, 'PICAR_PIEDRA', { cantidad });
     return true;
   }
