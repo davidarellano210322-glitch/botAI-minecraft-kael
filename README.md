@@ -1,154 +1,225 @@
-# 🧠 KAEL — Agente IA Conversacional Autónomo en Minecraft
+# 🧠 KAEL — Autonomous Conversational AI Agent for Minecraft
 
-[![Minecraft Version](https://img.shields.io/badge/Minecraft-1.20.1-brightgreen.svg)](https://minecraft.net)
-[![Node.js](https://img.shields.io/badge/Node.js-v18%2B-blue.svg)](https://nodejs.org)
-[![LLM Backend](https://img.shields.io/badge/LLM-Qwen2.5%20%7C%20Llama3-orange.svg)](https://ollama.com)
-[![License](https://img.shields.io/badge/License-MIT-purple.svg)](LICENSE)
-
-**KAEL** es un agente de Inteligencia Artificial para Minecraft Java Edition que combina un **motor de reflejos físicos locales de baja latencia** (Node.js + Mineflayer) con la potencia conversacional de **Modelos de Lenguaje de Gran Escala (LLMs como Qwen 2.5 y Llama 3)** alojados gratuitamente en GPUs de Kaggle mediante Ollama y Ngrok.
-
-Diseñado con arquitectura modular, **memoria persistente a largo plazo**, **percepción sensorial en 360°**, **sistema de auto-aprendizaje por experiencia** y **recuperación de conocimiento RAG** a partir de libros y guías oficiales de Minecraft.
-
----
-
-## 🌟 Características Destacadas
-
-* ⚡ **Arquitectura Híbrida de Mente Dual**: Las órdenes físicas directas (`sígueme`, `protégeme`, `detente`, `pica piedra`, `dame objetos`) se ejecutan en **milisegundos** mediante reflejos locales. La IA conversacional en la nube procesa intenciones complejas, dudas y secuencias compuestas.
-* 🧠 **Memoria Persistente a Largo Plazo**: Recuerda ubicaciones guardadas (`casa`, `base`, `mina`), interacciones pasadas con jugadores y mantiene una ventana conversacional persistente en disco (`memoria.json`).
-* 🎓 **Sistema de Aprendizaje Continuo (RLHF Local)**: Registra el éxito o fracaso de cada acción realizada. Aprende de los regaños o correcciones del jugador (ej. *"la piedra se pica con pico"*), extrae lecciones y **practica sola en el juego** cuando no hay jugadores cerca.
-* 📚 **Motor RAG de Conocimiento Incorporado**: Integra el texto completo de *"Minecraft: La Guía Definitiva"* para consultar estrategias de minado, recetas de crafteo, combates contra mobs y consejos de supervivencia.
-* 👁️ **Percepción Sensorial Completa (360°)**: Monitorea salud, hambre, bioma, ciclo de día/noche, clima, inventario y detecta la posición relativa de hostiles, animales y jugadores a su alrededor.
-* 🛠️ **Catálogo Autónomo de 22+ Acciones**:
-  * **Minería y Talla**: Talar árboles, minar piedra y menas (`hierro`, `carbón`, `diamante`, `oro`, `cobre`, `redstone`).
-  * **Caza y Ganadería**: Cazar cerdos, vacas, ovejas y pollos para alimento.
-  * **Crafting e Inventario**: Fabricación inteligente con degradación de herramientas (madera → piedra → hierro) y equipado automático de armadura por niveles (*tiers*).
-  * **Supervivencia y Construcción**: Creación de refugios de emergencia, colocación de antorchas en la noche y consumo autónomo de comida.
-* 🎙️ **Soporte para Voz (TTS / STT)**: Integración lista para hablar en voz alta mediante la síntesis de Windows y escuchar órdenes por micrófono.
+<p align="center">
+  <img src="https://img.shields.io/badge/Minecraft-1.20.1-brightgreen?style=for-the-badge&logo=minecraft&logoColor=white" alt="Minecraft 1.20.1" />
+  <img src="https://img.shields.io/badge/Node.js-v18%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js" />
+  <img src="https://img.shields.io/badge/LLM-Qwen2.5%20%7C%20Llama3-FF6F00?style=for-the-badge&logo=ollama&logoColor=white" alt="LLM Engine" />
+  <img src="https://img.shields.io/badge/Architecture-Hybrid%20Reflex%20%2B%20LLM-blueviolet?style=for-the-badge" alt="Hybrid Architecture" />
+  <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="MIT License" />
+</p>
 
 ---
 
-## ⚖️ Pros y Contras (Ventajas y Limitaciones)
+## 📌 Tabla de Contenidos
 
-### ✅ Pros (Ventajas)
-
-1. **Cero Coste de APIs**: Utiliza la aceleración gratuita de GPUs T4/P100 en Kaggle para correr Ollama, eliminando dependencias de APIs de pago como OpenAI.
-2. **Respuesta Ultra-Rápida (Reflejos Híbridos)**: Si la IA remota se retrasa o está desconectada, el bot sigue obedeciendo órdenes directas instantáneamente sin quedarse "congelado".
-3. **Persistencia Total**: Las lecciones aprendidas, correcciones del jugador y coordenadas de casas se conservan tras reiniciar el bot o la partida.
-4. **Independencia Operativa**: Si le pides fabricar una herramienta, el bot tala madera, fabrica la mesa de trabajo, elabora palos y ensambla la herramienta sin requerir ayuda manual.
-5. **Tolerancia a Fallos y Autoreconexión**: Reconexión automática con backoff progresivo si el jugador reabre la partida en LAN o el servidor experimenta microcortes.
-
-### ⚠️ Contras (Limitaciones)
-
-1. **Dependencia de Notebook en la Nube**: Para la parte de razonamiento conversacional y respuestas del LLM, se requiere mantener en ejecución el script de Python en Kaggle.
-2. **Limitaciones Geométricas de Pathfinder**: En construcciones cerradas o laberintos muy complejos, la navegación mediante bloques puede requerir asistencia si no hay ruta clara.
-3. **Cambio de Puerto LAN**: En partidas locales sin servidor dedicado (Singleplayer Abierto en LAN), el puerto de Minecraft cambia cada vez que se reabre el mundo y debe actualizarse en `config.js`.
+- [Visión General](#-visión-general)
+- [Arquitectura del Sistema](#-arquitectura-del-sistema)
+- [Funcionalidades Clave](#-funcionalidades-clave)
+- [Análisis Técnico: Pros y Contras](#-análisis-técnico-pros-y-contras)
+- [Estructura del Proyecto y Módulos](#-estructura-del-proyecto-y-módulos)
+- [Requisitos Previos e Instalación](#-requisitos-previos-e-instalación)
+- [Guía de Despliegue Paso a Paso](#-guía-de-despliegue-paso-a-paso)
+- [Tabla de Comandos y Ejemplos de Chat](#-tabla-de-comandos-y-ejemplos-de-chat)
+- [Sistema de Logs y Diagnóstico](#-sistema-de-logs-y-diagnóstico)
+- [📜 Licencia](#-licencia)
 
 ---
 
-## 📁 Estructura del Proyecto
+## 👁️ Visión General
+
+**KAEL** es un agente autónomo de Inteligencia Artificial para Minecraft Java Edition (v1.20.1) diseñado con una **arquitectura híbrida de mente dual**. El proyecto integra la velocidad de ejecución física en milisegundos a nivel local con el poder de razonamiento conversacional de modelos de lenguaje de última generación (**Qwen 2.5 7B** / **Llama 3 8B**) ejecutados de manera 100% gratuita en servidores de aceleración por GPU (Kaggle T4/P100).
+
+A diferencia de los bots tradicionales basados únicamente en scripts rígidos, KAEL cuenta con:
+- **Percepción sensorial en tiempo real (360°)**.
+- **Memoria persistente a largo plazo**.
+- **Auto-aprendizaje por experiencia y corrección humana**.
+- **Motor RAG (Retrieval-Augmented Generation)** alimentado por guías técnicas oficiales.
+
+---
+
+## 📐 Arquitectura del Sistema
+
+El flujo de información combina la ejecución reactiva local con la inferencia distribuida en la nube:
+
+```mermaid
+flowchart TD
+    subgraph MINECRAFT ["🎮 Cliente Minecraft Java Edition"]
+        JUGADOR["Jugador (Chat / Comandos)"]
+        ENTORNO["Mundo 3D (Bloques / Mobs / Clima)"]
+    end
+
+    subgraph LOCAL ["💻 Motor Local Node.js (Kael Core)"]
+        MINEFLAYER["Mineflayer + Pathfinder (Ejecución Física)"]
+        PERCEPCION["src/perception.js (Sensorium 360°)"]
+        MEMORIA["src/memory.js (Persistencia JSON)"]
+        LEARNING["src/learning.js (Auto-Aprendizaje)"]
+        RAG["src/knowledge.js (Motor RAG Guía Definitiva)"]
+        REFLEJOS["index.js (Reflejos Instantáneos en ms)"]
+    end
+
+    subgraph CLOUD ["☁️ Servidor de IA Remoto (Kaggle GPU)"]
+        OLLAMA["Ollama (Qwen 2.5 / Llama 3)"]
+        NGROK["Túnel Ngrok (OpenAI-Compatible API)"]
+    end
+
+    JUGADOR -->|Chat / Orden| MINEFLAYER
+    ENTORNO -->|Telemetría| PERCEPCION
+    PERCEPCION --> REFLEJOS
+    PERCEPCION --> RAG
+    REFLEJOS -->|Órdenes Directas| MINEFLAYER
+    REFLEJOS -->|Órdenes Complejas / Charla| OLLAMA
+    RAG -->|Contexto Extraído| OLLAMA
+    MEMORIA -->|Historial / Ubicaciones| OLLAMA
+    LEARNING -->|Lecciones Aprendidas| OLLAMA
+    OLLAMA -->|Respuesta JSON / Pipeline| REFLEJOS
+    MINEFLAYER -->|Acciones en el Juego| ENTORNO
+```
+
+---
+
+## 🚀 Funcionalidades Clave
+
+### 1. ⚡ Ejecución Híbrida de Mente Dual
+* **Reflejos Locales**: Respuestas en menos de **10ms** para órdenes físicas inmediatas (`ven`, `sígueme`, `protégeme`, `detente`, `dame objetos`, `pega`).
+* **Razonamiento Remoto (LLM)**: Procesa intenciones compuestas (*ej: "caza cerdos y tráeme la carne"*), preguntas conversacionales y planificación multi-paso.
+
+### 2. 🧠 Memoria Persistente a Largo Plazo (`memory.js`)
+* Persistencia en disco (`memoria.json`) de coordenadas de interés (`casa`, `base`, `mina`).
+* Historial conversacional flotante para mantener coherencia temática en charlas largas.
+* Guarda el estado de la relación y las interacciones con cada jugador.
+
+### 3. 🎓 Auto-Aprendizaje y Refuerzo (`learning.js`)
+* **Feedback Humano**: Procesa regaños y correcciones (*ej: "no piques la casa"*, *"ataca siempre con espada"*) e inyecta las lecciones aprendidas en decisiones futuras.
+* **Práctica Autónoma**: Cuando no hay jugadores en el mundo (o en pausas activas), KAEL practica tareas de recolección, crafteo o caza para ganar experiencia.
+
+### 4. 📚 Motor RAG Incorporado (`knowledge.js`)
+* Carga la base de datos procesada de *"Minecraft: La Guía Definitiva"* (28 páginas).
+* Realiza búsquedas semánticas para responder preguntas técnicas sobre profundidades de minado, biomas, crafteos y combate.
+
+### 5. 🛠️ Catálogo Físico de 22+ Acciones Autónomas (`actions.js`)
+* **Tala y Minería**: Talar árboles, minar piedra y menas (`hierro`, `carbón`, `diamante`, `oro`, `cobre`, `redstone`).
+* **Crafting e Inventario**: Fabricación multinivel con degradación de herramientas (madera → piedra → hierro) y equipado automático por niveles (*tiers*) de armadura.
+* **Supervivencia**: Refugios nocturnos de emergencia, colocación autónoma de antorchas e iluminación, consumo de alimentos.
+
+---
+
+## ⚖️ Análisis Técnico: Pros y Contras
+
+| Aspecto | 🟢 Ventajas (Pros) | 🔴 Limitaciones (Contras) |
+| :--- | :--- | :--- |
+| **Costo Operativo** | **$0 / mes**. Utiliza GPUs T4/P100 de Kaggle con Ollama sin consumir APIs de pago. | Requiere mantener activa la sesión de Kaggle para la parte conversacional. |
+| **Latencia** | Respuestas físicas instantáneas (<10ms) mediante la capa de reflejos locales. | La respuesta conversacional depende de la latencia del túnel Ngrok (1s - 3s). |
+| **Navegación 3D** | Pathfinder automático con cálculo de costo de ruta y salto. | En estructuras irregulares o laberintos complejos la ruta puede quedar bloqueada. |
+| **Resiliencia** | Si la IA remota cae, el bot sigue operando al 100% con reflejos autónomos. | El puerto LAN en Singleplayer cambia al reabrir la partida y debe actualizarse en config. |
+| **Memoria** | Guardado automático en JSON que sobrevive a reinicios del bot. | Mantiene una ventana acotada de mensajes para no exceder el presupuesto de tokens. |
+
+---
+
+## 📂 Estructura del Proyecto y Módulos
 
 ```text
-├── config.js               # Configuración centralizada (puerto, URL de IA, modos, timeouts)
-├── index.js                # Orquestador principal, eventos Mineflayer y vida autónoma
-├── kaggle_script.py        # Script para ejecutar en Kaggle (servidor Ollama + Ngrok + System Prompt)
-├── guia_minecraft.json     # Base de datos procesada de la Guía Definitiva de Minecraft
-├── memoria.json            # Base de datos persistente (recuerdos, lecciones y ubicaciones)
-├── package.json            # Dependencias de Node.js
-├── ver_log.js              # Herramienta CLI para inspección de logs y diagnósticos
+bot-minecraft-kael/
+├── config.js               # Parámetros globales (URL de IA, puerto LAN, modos, timeouts)
+├── index.js                # Orquestador del bot, eventos Mineflayer y vida autónoma
+├── kaggle_script.py        # Servidor Ollama + Ngrok + System Prompt para Kaggle GPU
+├── guia_minecraft.json     # Base de conocimiento indexada de la Guía Definitiva
+├── memoria.json            # Base de datos persistente de recuerdos y aprendizaje
+├── ver_log.js              # CLI de diagnóstico e inspección de logs
 └── src/
-    ├── actions.js          # Catálogo físico de 22+ acciones autónomas (970+ líneas)
-    ├── brain.js            # Cliente LLM con inyección de prompts, RAG y fallbacks
-    ├── knowledge.js        # Motor RAG de búsqueda de conocimiento en la guía
-    ├── learning.js         # Sistema de aprendizaje por experiencia y lecciones
-    ├── logger.js           # Logger estructurado (JSONL y archivos diarios de texto)
-    ├── memory.js           # Gestor de memoria a largo plazo y conversaciones
-    ├── perception.js       # Sensorium y percepción del entorno en 360°
-    ├── utils.js            # Utilidades generales, traductores de ítems y tiers
+    ├── actions.js          # Catálogo físico de 22+ acciones (970+ líneas)
+    ├── brain.js            # Cliente LLM, parseador JSON resiliente y fallbacks
+    ├── knowledge.js        # Motor RAG de consulta a la guía de Minecraft
+    ├── learning.js         # Motor de aprendizaje por experiencia y corrección
+    ├── logger.js           # Logging estructurado en texto diario y JSONL
+    ├── memory.js           # Gestor de memoria a largo plazo
+    ├── perception.js       # Sensorium y telemetría del mundo en 360°
+    ├── utils.js            # Calculadoras de tiers, traductores y utilidades
     └── voice.js            # Módulo de síntesis y reconocimiento de voz (TTS/STT)
 ```
 
 ---
 
-## 🛠️ Requisitos Previos
+## 🛠️ Requisitos Previos e Instalación
 
-* **Minecraft Java Edition** 1.20.1 (o compatible con Mineflayer).
+### Requisitos Básicos
+* **Minecraft Java Edition** v1.20.1 (o servidor compatible con Mineflayer).
 * **Node.js** v18.0.0 o superior.
-* Cuenta en [Kaggle](https://www.kaggle.com) (con verificación por SMS para usar GPU) y un token gratuito de [Ngrok](https://ngrok.com).
+* Cuenta en **Kaggle** (con verificación por SMS para habilitar GPU) y token de **Ngrok**.
 
----
-
-## 🚀 Guía de Instalación y Uso
-
-### 1. Clonar el Repositorio e Instalar Dependencias
+### Pasos de Instalación
 
 ```bash
-git clone https://github.com/TU_USUARIO/bot-minecraft-kael.git
-cd bot-minecraft-kael
+# 1. Clonar el repositorio
+git clone https://github.com/davidarellano210322-glitch/botAI-minecraft-kael.git
+cd botAI-minecraft-kael
+
+# 2. Instalar dependencias
 npm install
 ```
 
-### 2. Configurar e Iniciar el Cerebro en Kaggle (GPU)
+---
 
-1. Crea un Notebook en Kaggle con acelerador **GPU T4 x2** activado.
-2. Copia el contenido de [kaggle_script.py](kaggle_script.py) en una celda.
-3. Coloca tu `NGROK_TOKEN` en el script y ejecuta la celda.
-4. Al finalizar, Kaggle te entregará una URL pública de Ngrok (ejemplo: `https://abcd-123.ngrok-free.dev/v1`).
+## 🚀 Guía de Despliegue Paso a Paso
 
-### 3. Configurar el Bot Local
+### Paso 1: Configurar el Cerebro en Kaggle GPU
+1. Abre un nuevo Notebook en Kaggle y activa el acelerador **GPU T4 x2**.
+2. Copia y pega el contenido de [`kaggle_script.py`](kaggle_script.py) en una celda.
+3. Inserta tu token de Ngrok en la variable `NGROK_TOKEN` y ejecuta la celda.
+4. Una vez iniciado, copia la URL pública de Ngrok generada (ej: `https://xxxx.ngrok-free.dev/v1`).
 
-Abre `config.js` y actualiza los parámetros principales:
+### Paso 2: Configurar `config.js`
+Edita el archivo `config.js` en la raíz del proyecto:
 
 ```javascript
 module.exports = {
   KAGGLE_URL: "https://TU-URL-DE-NGROK.ngrok-free.dev/v1", // URL de Kaggle
   PUERTO_LAN: 64546,                                        // Puerto de Abrir en LAN
-  BOT_NAME: "Kael_AI",                                     // Nombre del bot en el juego
-  CEREBRO_FIRST: false                                     // Modo híbrido recomendado
+  BOT_NAME: "Kael_AI",                                     // Nombre del bot
+  CEREBRO_FIRST: false                                     // Modo Híbrido recomendado
 };
 ```
 
-### 4. Lanzar el Bot
-
-1. Abre tu mundo de Minecraft en **Abrir en LAN** y anota el puerto.
-2. Ejecuta en tu terminal:
+### Paso 3: Lanzar KAEL
+Abre tu partida en Minecraft, selecciona **Abrir en LAN** y ejecuta:
 
 ```bash
 node index.js
 ```
 
-`Kael_AI` entrará inmediatamente a tu mundo de Minecraft.
-
 ---
 
-## 💬 Ejemplo de Comandos en el Juego
+## 💬 Tabla de Comandos y Ejemplos de Chat
 
-| Comando en Chat | Tipo de Respuesta | Descripción |
+| Entrada en Chat | Tipo de Procesamiento | Comportamiento del Agente |
 | :--- | :--- | :--- |
-| `ven` / `sígueme` | Reflejo Instantáneo | El bot camina hacia ti y activa el seguimiento continuo. |
-| `protégeme` | Reflejo Instantáneo | Activa el modo guardaespaldas y ataca a cualquier mob que se acerque a 10m. |
-| `tráeme 2 de madera y arrójamela` | Secuencia Compuesta | Talará los 2 bloques, caminará a tus pies y te los entregará. |
-| `caza cerdos y tráeme la carne` | Secuencia Compuesta | Buscará cerdos, los cazará y te entregará el alimento cosechado. |
-| `guarda esta posición como mi casa` | Memoria | Registra tus coordenadas actuales en `memoria.json`. |
-| `ve a mi casa` | Navegación | Viajará autónomamente a las coordenadas de la casa guardada. |
-| `¿qué has aprendido hasta ahora?` | Aprendizaje | Reportará en el chat los aciertos, fallos y lecciones aprendidas. |
-| `¿a qué altura se encuentra el carbón?` | RAG / Conocimiento | Consultará la Guía Definitiva y responderá con la estrategia oficial. |
+| `ven` / `sígueme` | Reflejo Instantáneo (<10ms) | Camina hacia el jugador y activa seguimiento continuo. |
+| `protégeme` | Reflejo Instantáneo (<10ms) | Activa modo guardaespaldas y ataca cualquier mob amenazante a <10m. |
+| `detente` / `quieto` | Reflejo Instantáneo (<10ms) | Cancela inmediatamente cualquier tarea, picado o ruta. |
+| `tráeme 2 de madera y arrójamela` | Pipeline Compuesto | Talará los 2 bloques, caminará hacia el jugador y los entregará. |
+| `caza cerdos y tráeme la carne` | Pipeline Compuesto | Cazará a la presa, recogerá los ítems y los llevará al jugador. |
+| `guarda esta posición como mi casa` | Memoria Persistente | Almacena las coordenadas X, Y, Z exactas en `memoria.json`. |
+| `ve a mi casa` | Navegación | Calcula la ruta y navega hasta la casa guardada. |
+| `¿qué has aprendido?` | Aprendizaje | Reporta las lecciones acumuladas por experiencia o correcciones. |
+| `¿a qué altura hay diamantes?` | Motor RAG | Consulta *"La Guía Definitiva"* y responde con el nivel óptimo de minado. |
 
 ---
 
-## 📝 Inspección de Logs
+## 📝 Sistema de Logs y Diagnóstico
 
-Para analizar el comportamiento del bot en tiempo real o revisar eventos pasados:
+KAEL incluye un logger estructurado que guarda registros detallados en `logs/`. Puedes inspeccionar la actividad del bot desde la terminal:
 
 ```bash
-# Ver las últimas 50 líneas de log de hoy
+# Ver las últimas 50 líneas del log diario
 node ver_log.js
 
-# Seguir el log en tiempo real
+# Monitorear logs en tiempo real (modo follow)
 node ver_log.js --seguir
 
-# Ver los últimos 10 eventos estructurados en JSONL
+# Inspeccionar los últimos 10 eventos JSONL estructurados
 node ver_log.js --eventos 10
 ```
+
+---
 
 ## 📜 Licencia
 
