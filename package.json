@@ -1,19 +1,29 @@
 {
   "name": "minecraft-ai-bot",
-  "version": "1.0.0",
-  "description": "Bot autonomo de Minecraft impulsado por IA desde Kaggle",
-  "main": "index.js",
+  "version": "0.1.0",
+  "description": "Compañero local para Minecraft Java 1.20.1",
+  "main": "src/starter.js",
   "scripts": {
-    "start": "node index.js",
+    "start": "node src/starter.js",
     "log": "node ver_log.js",
     "log:seguir": "node ver_log.js --seguir",
-    "log:eventos": "node ver_log.js --eventos 20"
+    "log:eventos": "node ver_log.js --eventos 20",
+    "check": "node src/starter.js --check",
+    "test": "node --test",
+    "legacy": "node index.js"
   },
   "dependencies": {
+    "minecraft-data": "^3.78.0",
     "mineflayer": "^4.20.1",
     "mineflayer-pathfinder": "^2.4.5",
-    "minecraft-data": "^3.78.0",
     "node-fetch": "^2.7.0",
     "vec3": "^0.1.10"
+  },
+  "private": true,
+  "engines": {
+    "node": "^22.0.0 || ^24.0.0"
+  },
+  "devDependencies": {
+    "minecraft-protocol": "1.68.0"
   }
 }

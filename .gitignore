@@ -1,6 +1,5 @@
 # Dependencias
 node_modules/
-package-lock.json
 
 # Cache y temporales
 __pycache__/
@@ -18,3 +17,7 @@ memoria.json.bak
 .env
 .env.local
 
+
+# Datos locales
+.kael-auth/
+guia_minecraft.json
