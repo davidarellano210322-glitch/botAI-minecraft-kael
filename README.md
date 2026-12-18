@@ -33,7 +33,7 @@ A diferencia de los bots tradicionales basados únicamente en scripts rígidos, 
 - **Percepción sensorial en tiempo real (360°)**.
 - **Memoria persistente a largo plazo**.
 - **Auto-aprendizaje por experiencia y corrección humana**.
-- **Motor RAG (Retrieval-Augmented Generation)** alimentado por guías técnicas oficiales.
+- **Base de conocimiento opcional** para agregar notas propias sobre Minecraft.
 
 ---
 
@@ -53,7 +53,7 @@ flowchart TD
         PERCEPCION["src/perception.js (Sensorium 360°)"]
         MEMORIA["src/memory.js (Persistencia JSON)"]
         LEARNING["src/learning.js (Auto-Aprendizaje)"]
-        RAG["src/knowledge.js (Motor RAG Guía Definitiva)"]
+        RAG["src/knowledge.js (Conocimiento opcional)"]
         REFLEJOS["index.js (Reflejos Instantáneos en ms)"]
     end
 
@@ -93,8 +93,8 @@ flowchart TD
 * **Práctica Autónoma**: Cuando no hay jugadores en el mundo (o en pausas activas), KAEL practica tareas de recolección, crafteo o caza para ganar experiencia.
 
 ### 4. 📚 Motor RAG Incorporado (`knowledge.js`)
-* Carga la base de datos procesada de *"Minecraft: La Guía Definitiva"* (28 páginas).
-* Realiza búsquedas semánticas para responder preguntas técnicas sobre profundidades de minado, biomas, crafteos y combate.
+* El repositorio no incluye libros ni una base de conocimiento extraída de ellos. Sin un archivo opcional, KAEL usa el conocimiento base del modelo.
+* El módulo puede buscar por palabras clave en un archivo local `guia_minecraft.json` con entradas `{"pagina": 1, "texto": "…"}`. Si lo agregas, usa solo notas propias o material que tengas permiso de utilizar y no lo subas si no puedes redistribuirlo. Como lectura externa, consulta [la ficha del libro en la editorial](https://www.planetadelibros.com/libro-minecraft-la-guia-definitiva/190625).
 
 ### 5. 🛠️ Catálogo Físico de 22+ Acciones Autónomas (`actions.js`)
 * **Tala y Minería**: Talar árboles, minar piedra y menas (`hierro`, `carbón`, `diamante`, `oro`, `cobre`, `redstone`).
@@ -122,13 +122,12 @@ bot-minecraft-kael/
 ├── config.js               # Parámetros globales (URL de IA, puerto LAN, modos, timeouts)
 ├── index.js                # Orquestador del bot, eventos Mineflayer y vida autónoma
 ├── kaggle_script.py        # Servidor Ollama + Ngrok + System Prompt para Kaggle GPU
-├── guia_minecraft.json     # Base de conocimiento indexada de la Guía Definitiva
 ├── memoria.json            # Base de datos persistente de recuerdos y aprendizaje
 ├── ver_log.js              # CLI de diagnóstico e inspección de logs
 └── src/
     ├── actions.js          # Catálogo físico de 22+ acciones (970+ líneas)
     ├── brain.js            # Cliente LLM, parseador JSON resiliente y fallbacks
-    ├── knowledge.js        # Motor RAG de consulta a la guía de Minecraft
+    ├── knowledge.js        # Búsqueda opcional en notas locales
     ├── learning.js         # Motor de aprendizaje por experiencia y corrección
     ├── logger.js           # Logging estructurado en texto diario y JSONL
     ├── memory.js           # Gestor de memoria a largo plazo
@@ -200,7 +199,7 @@ node index.js
 | `guarda esta posición como mi casa` | Memoria Persistente | Almacena las coordenadas X, Y, Z exactas en `memoria.json`. |
 | `ve a mi casa` | Navegación | Calcula la ruta y navega hasta la casa guardada. |
 | `¿qué has aprendido?` | Aprendizaje | Reporta las lecciones acumuladas por experiencia o correcciones. |
-| `¿a qué altura hay diamantes?` | Motor RAG | Consulta *"La Guía Definitiva"* y responde con el nivel óptimo de minado. |
+| `¿a qué altura hay diamantes?` | Modelo conversacional | Responde con su conocimiento base o notas locales si están configuradas. Verifica que el dato corresponda a tu versión del juego. |
 
 ---
 
@@ -223,4 +222,4 @@ node ver_log.js --eventos 10
 
 ## 📜 Licencia
 
-Este proyecto está bajo la Licencia MIT. Libre para usar, modificar y distribuir.
+El código original de KAEL se distribuye bajo la [licencia MIT](LICENSE). Esta licencia no cubre material de terceros.
